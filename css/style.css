@@ -184,7 +184,7 @@ table.st td:first-child,table.st th:first-child{text-align:start}
 .gg-mini:not(.big) .leaflet-control-attribution{font-size:7px;line-height:1.1;padding:0 3px;max-width:100%;white-space:normal}
 .gg-mini .leaflet-control-attribution{direction:ltr}
 .gg-result .map-box .leaflet-container{background:#b8ecff}
-.gg-leaf:not(.lbl) .gg-city{display:none}
+.gg-leaf:not(.gg-lbl) .gg-city{display:none}
 .gg .leaflet-tooltip.gg-city{background:none;border:0;box-shadow:none;color:#2b3f52;font-weight:700;font-size:11px;padding:0;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .gg .leaflet-tooltip.gg-city:before{display:none}
 .gg-mini .leaflet-container .gg-city{direction:rtl}

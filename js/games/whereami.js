@@ -1,4 +1,4 @@
-// משחק 2 – איפה אני בארץ? (בסגנון GeoGuessr): 3 סבבים, צילום אמיתי (Wikimedia Commons, נבנה מראש ב-data/photos.json),
+// משחק 2 – איפה אני בארץ? (בסגנון GeoGuessr): 2 סבבים, צילום אמיתי (Wikimedia Commons, נבנה מראש ב-data/photos.json),
 // מפה אינטראקטיבית לנעיצת סיכה, וניקוד מותאם לגודל ישראל.
 import { h } from '../core/ui.js';
 import { shareButtons } from '../core/share.js';
@@ -24,17 +24,31 @@ const loadLeaflet = () => leafletP ||= new Promise((res, rej) => {
   document.head.append(h('link', { rel: 'stylesheet', href: 'js/vendor/leaflet/leaflet.css' }));
   document.head.append(h('script', { src: 'js/vendor/leaflet/leaflet.js', onload: () => res(window.L), onerror: () => { leafletP = null; rej(new Error('leaflet')); } }));
 });
+let overlayP;                                                          // גבולות וכבישים ראשיים (OpenStreetMap, ODbL): data/map-overlay.json, נבנה ע״י tools/build_map_overlay.py
+const loadOverlay = () => overlayP ||= fetch('data/map-overlay.json').then(r => r.json()).catch(() => ({ borders: [], motorway: [], major: [], minor: [] }));
+const toLines = (L, arr) => arr.map(f => { const r = []; for (let i = 0; i < f.length; i += 2) r.push(toLL(f[i], f[i + 1])); return r; });
 function topoMap(L, el, cities, opts = {}) {
   const full = [[-IMG.H, 0], [0, IMG.W]];
-  const map = L.map(el, { crs: L.CRS.Simple, minZoom: -3.5, maxZoom: 1, zoomSnap: .25, maxBounds: [[-IMG.H * 1.05, -IMG.W * .05], [IMG.H * .05, IMG.W * 1.05]], maxBoundsViscosity: 1, attributionControl: true, ...opts });
+  const map = L.map(el, { crs: L.CRS.Simple, minZoom: -3.5, maxZoom: 1, zoomSnap: .25, zoomDelta: 2, wheelPxPerZoomLevel: 40, scrollWheelZoom: true, doubleClickZoom: true, maxBounds: [[-IMG.H * 1.05, -IMG.W * .05], [IMG.H * .05, IMG.W * 1.05]], maxBoundsViscosity: 1, attributionControl: true, ...opts });
   map.attributionControl.setPrefix(false);
-  map.attributionControl.addAttribution('מפה: <a href="https://commons.wikimedia.org/wiki/File:Israel_relief_location_map-blank.jpg" target="_blank" rel="noopener">Eric Gaba</a> · CC BY-SA 3.0');
+  map.attributionControl.addAttribution('מפה: <a href="https://commons.wikimedia.org/wiki/File:Israel_relief_location_map-blank.jpg" target="_blank" rel="noopener">Eric Gaba</a> · CC BY-SA 3.0 · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors');
   L.imageOverlay(IMG.url, full).addTo(map);
+  const ov = window.__ggOverlay;
+  if (ov) {                                                          // כבישים (עם שולי לבן) וגבולות בינלאומיים, בסגנון מפות רגוע
+    const road = (lines, color, w, pane) => { const ll = toLines(L, lines), o = { interactive: false, pane: pane || 'overlayPane', lineCap: 'round', lineJoin: 'round', smoothFactor: 1.5 };
+      return [L.polyline(ll, { ...o, color: '#fff', weight: w + 2, opacity: .85 }), L.polyline(ll, { ...o, color, weight: w })]; };
+    map.createPane('ggMinor').style.zIndex = 399;
+    const minor = road(ov.minor, '#F3E2BC', 1.2, 'ggMinor'), major = road(ov.major, '#F3D9A0', 1.8), mway = road(ov.motorway, '#EDB66B', 2.4);
+    [...major, ...mway].forEach(l => l.addTo(map));
+    const showMinor = () => minor.forEach(l => map.getZoom() >= -1.25 ? l.addTo(map) : l.remove());   // כבישים משניים רק בזום קרוב
+    map.on('zoomend', showMinor); showMinor();
+    L.polyline(toLines(L, ov.borders), { color: '#8E7FA6', weight: 1.6, dashArray: '6 4', interactive: false, opacity: .9 }).addTo(map);
+  }
   for (const c of cities) {                                          // נקודות ערים מרכזיות, השם מופיע בזום
     const m = L.circleMarker(toLL(c.lat, c.lng), { radius: 2.5, color: '#3F5F7F', weight: 1, fillColor: '#fff', fillOpacity: 1, interactive: false }).addTo(map);
     m.bindTooltip(c.name, { permanent: true, direction: 'top', offset: [0, -3], className: 'gg-city', interactive: false });
   }
-  const lbl = () => el.classList.toggle('lbl', map.getZoom() >= -.25);
+  const lbl = () => el.classList.toggle('gg-lbl', map.getZoom() >= -.25);
   map.on('zoomend', lbl); lbl();
   map.fitBounds(ISRAEL);
   return map;
@@ -58,7 +72,7 @@ function pickSpots(all, mode, rng) {
 export async function mount(root, ctx) {
   const { world, mode, rng } = ctx;
   const all = await loadSpots();
-  let L; try { L = await loadLeaflet(); } catch { root.append(h('div', { class: 'panel msg err' }, 'טעינת המפה נכשלה')); return () => {}; }
+  let L; try { L = await loadLeaflet(); window.__ggOverlay = await loadOverlay(); } catch { root.append(h('div', { class: 'panel msg err' }, 'טעינת המפה נכשלה')); return () => {}; }
   const st = ctx.state;
   if (!st.spots) {
     const spots = pickSpots(all, mode, rng);
@@ -131,8 +145,8 @@ export async function mount(root, ctx) {
     const mapEl = h('div', { class: 'gg-leaf', style: 'position:absolute;inset:0;direction:ltr' });
     mini.append(mapEl);
     const map = topoMap(L, mapEl, world.modes.cities.list, { zoomControl: true });
-    const ro = new ResizeObserver(() => map.invalidateSize()); ro.observe(mini); cleanups.push(() => { ro.disconnect(); map.remove(); });   // הגדלה/הקטנה של המיני-מפה
-    const setBig = b => { big = b; mini.classList.toggle('big', b); expand.textContent = b ? '⤡' : '⤢'; setTimeout(() => { map.invalidateSize(); if (b && !pin) map.fitBounds(ISRAEL); }, 230); };
+    const ro = new ResizeObserver(() => { map.invalidateSize({ animate: false }); if (big && !pin) map.fitBounds(ISRAEL, { animate: false }); }); ro.observe(mini); cleanups.push(() => { ro.disconnect(); map.remove(); });   // הגדלה/הקטנה של המיני-מפה
+    const setBig = b => { big = b; mini.classList.toggle('big', b); expand.textContent = b ? '⤡' : '⤢'; };
     map.on('click', e => { if (!big) { setBig(true); return; } { const g = fromLL(e.latlng); place(g.lat, g.lng); }; });
     mini.append(expand);
     function place(lat, lng) {
