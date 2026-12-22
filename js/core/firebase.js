@@ -39,7 +39,7 @@ export async function submitResult({ date, game, mode, score }) {
     batch.set(F.doc(db, 'summaries', key), { n: F.increment(1), ['b' + b]: F.increment(1) }, { merge: true });
     await timeout(batch.commit(), 10000);
     return 'ok';
-  } catch (e) { return e.code === 'permission-denied' ? 'denied' : 'fail'; }
+  } catch (e) { console.info('[cloud] שמירת תוצאה נכשלה:', e.code || e.message); return e.code === 'permission-denied' ? 'denied' : 'fail'; }
 }
 
 // קורא את מסמך הסיכום היחיד: { n, h:[10 מונים] } או null
@@ -49,5 +49,5 @@ export async function fetchSummary({ date, game, mode }) {
     const snap = await timeout(c.F.getDoc(c.F.doc(c.db, 'summaries', keyOf(date, game, mode))), 8000);
     const d = snap.exists() ? snap.data() : {};
     return { n: d.n || 0, h: Array.from({ length: BUCKETS }, (_, i) => d['b' + i] || 0) };
-  } catch { return null; }
+  } catch (e) { console.info('[cloud] קריאת סיכום נכשלה:', e.code || e.message); return null; }
 }

@@ -34,3 +34,13 @@ export function toast(msg, ms = 2200) {
   toastTimer = setTimeout(() => t.remove(), ms);
 }
 export const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+
+// אחרי סיום משחק: גוללים אוטומטית לתיבת התוצאה אם היא מחוץ למסך (במחשב, כשהיא בעמודה הצדדית, לא צריך)
+export function revealResult(root, delay = 450) {
+  setTimeout(() => {
+    const el = [...root.querySelectorAll('.result')].find(r => !r.hidden);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top > innerHeight * 0.55 || r.bottom < 60) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, delay);
+}

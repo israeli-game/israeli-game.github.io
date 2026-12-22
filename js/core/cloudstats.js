@@ -27,26 +27,30 @@ export function percentile(hist, mine) {
   return Math.round(100 * (below + same / 2) / others);
 }
 
+// צבע העמודה שלי: מאדום (0%) דרך כתום לירוק (100%) לפי אחוזי ההצלחה
+const successColor = t => `hsl(${Math.round(8 + t * 122)} 55% ${Math.round(58 - Math.sin(t * Math.PI) * 4)}%)`;
+
 export function buildCard({ hist, real, mine, mode }) {
   const n = real.reduce((a, b) => a + b, 0), est = n < FADE;
   const pct = percentile(hist, mine), max = Math.max(...hist);
   const bars = hist.map((c, i) => h('div', { class: 'bar-col', title: est ? '' : `${c} שחקנים` },
-    h('div', { class: `bar${i === mine ? ' me' : ''}${est ? ' est' : ''}`, style: `height:${Math.max(4, Math.round(100 * c / max))}%` })));
+    h('div', { class: `bar${i === mine ? ' me' : ''}${est && i !== mine ? ' est' : ''}`,
+      style: `height:${Math.max(4, Math.round(100 * c / max))}%${i === mine ? `;background:${successColor((i + 0.5) / BUCKETS)}` : ''}` })));
   return h('div', { class: 'panel cloud-card' },
     h('b', { class: 'pct' }, `${est ? 'בערך ' : ''}הצלחתם יותר מ-${pct}% מהשחקנים${pct >= 50 ? ' 🎉' : ''}`),
     h('div', { class: 'bars', role: 'img', 'aria-label': 'התפלגות הציונים של השחקנים' }, bars),
-    h('div', { class: 'bar-axis' }, h('span', {}, 'ציון נמוך'), h('span', {}, 'ציון גבוה')),
+    h('div', { class: 'bar-axis' }, h('span', {}, '0%'), h('span', {}, '100%')),
     h('p', { class: 'hint' }, est
-      ? `הערכה ראשונית – עד כה ${n === 1 ? 'שחקן אחד' : n + ' שחקנים'} במצב "${MODE_NAME[mode]}". ככל שיצטרפו עוד שחקנים התמונה תהיה מדויקת יותר. העמודה הכהה – אתם.`
-      : `${n} שחקנים השלימו את האתגר היום (מצב "${MODE_NAME[mode]}"). העמודה הכהה – אתם.`));
+      ? `הערכה ראשונית – עד כה ${n === 1 ? 'שחקן אחד' : n + ' שחקנים'} במצב "${MODE_NAME[mode]}". ככל שיצטרפו עוד שחקנים התמונה תהיה מדויקת יותר. העמודה הצבעונית – אתם.`
+      : `${n} שחקנים השלימו את האתגר היום (מצב "${MODE_NAME[mode]}"). העמודה הצבעונית – אתם.`));
 }
 
-// איפה להכניס את הכרטיס: בתוך מסך הסיכום של "איפה אני" (שכבה מלאה), אחרת מתחת לתיבת התוצאה, אחרת בסוף המשחק
+// איפה להכניס את הכרטיס: בתוך מסך הסיכום של "איפה אני" (שכבה מלאה), אחרת בתוך תיבת התוצאה, אחרת בסוף המשחק
 function place(root, card) {
   const gg = root.querySelector('.gg-result');
   if (gg) return gg.append(card);
   const res = [...root.querySelectorAll('.result')].find(r => !r.hidden);
-  res ? res.after(card) : root.append(card);
+  res ? res.append(card) : root.append(card);   // בתוך תיבת התוצאה: בנייד – גלילה אחת, במחשב – בקובייה הצדדית
 }
 
 let seq = 0;

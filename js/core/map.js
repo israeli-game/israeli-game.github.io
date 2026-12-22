@@ -34,7 +34,7 @@ export function createMap(container, { minK = 0.6, maxK = 60, onTransform, onTap
   function zoomAt(cx, cy, factor) {
     const r = svg.getBoundingClientRect(), px = cx - r.left, py = cy - r.top;
     const nk = Math.min(maxK, Math.max(minK, T.k * factor)), f = nk / T.k;
-    T.x = px - (px - T.x) * f; T.y = py - (py - T.y) * f; T.k = nk; clampT(); apply();
+    touched = true; T.x = px - (px - T.x) * f; T.y = py - (py - T.y) * f; T.k = nk; clampT(); apply();
   }
   // גרירה/צביטה
   const ptrs = new Map(); let last = null, moved = 0, startPt = null;
@@ -67,7 +67,9 @@ export function createMap(container, { minK = 0.6, maxK = 60, onTransform, onTap
 
   // מצלמה חלקה אל תיבה בעולם
   let anim = 0; const cancelAnim = () => { cancelAnimationFrame(anim); anim = 0; };
+  let lastFit = null, touched = false;                                  // לשינוי גודל המיכל: אם המשתמש לא זז/הגדיל – מתאימים מחדש את התצוגה האחרונה
   function fitBox(b, { pad = 24, animate = true, maxZoom = 18 } = {}) {
+    lastFit = { b, pad, maxZoom };
     const { w, h } = size();
     const bw = Math.max(b.x1 - b.x0, 4), bh = Math.max(b.y1 - b.y0, 4);
     const k = Math.min(maxZoom, Math.min((w - pad * 2) / bw, (h - pad * 2) / bh));
@@ -85,11 +87,15 @@ export function createMap(container, { minK = 0.6, maxK = 60, onTransform, onTap
     };
     anim = requestAnimationFrame(step);
   }
+  // התאמה לפי קו המתאר האמיתי של הארץ (לא לפי נקודות): ממורכזת, בלי ים מיותר
+  const OB = (() => { const xs = OUTLINE_XY.map(p => p[0]), ys = OUTLINE_XY.map(p => p[1]); return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; })();
+  const fitOutline = o => fitBox(OB, { pad: 6, ...o });
   const fitCountry = o => fitBox({ x0: 0, y0: 28, x1: 90, y1: 398 }, { pad: 8, ...o });
-  new ResizeObserver(() => { clampT(); apply(); }).observe(svg);
-  requestAnimationFrame(() => { fitCountry({ animate: false }); });
+  new ResizeObserver(() => { if (!touched && lastFit && !anim) fitBox(lastFit.b, { pad: lastFit.pad, maxZoom: lastFit.maxZoom, animate: false }); else { clampT(); apply(); } }).observe(svg);
+  svg.addEventListener('pointerdown', () => { touched = true; }); svg.addEventListener('wheel', () => { touched = true; }, { passive: true });
+  requestAnimationFrame(() => { if (!lastFit) fitCountry({ animate: false }); });   // ברירת מחדל – רק אם המשחק לא קבע התאמה משלו (אחרת היא דורסת אותה)
 
-  return { svg, world, layer, top, T, fitBox, fitCountry, zoomAt, toWorld,
+  return { svg, world, layer, top, T, fitBox, fitCountry, fitOutline, zoomAt, toWorld,
     zoomIn: () => { const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.6); },
     zoomOut: () => { const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.6); } };
 }

@@ -15,20 +15,29 @@ export function openHelp(game) {
 
 export function openStats() {
   const { stats, streak, pct } = store.stats();
-  const rows = [];
-  for (const [mode, label] of Object.entries(MODE_SHORT))
-    for (const g of GAMES) {
-      const s = stats[mode]?.[g.id]; if (!s) continue;
-      rows.push(h('tr', {}, h('td', {}, `${g.title} (${label})`), h('td', {}, s.played), h('td', {}, Math.round(100 * s.won / s.played) + '%'), h('td', {}, Math.round(s.scoreSum / s.played))));
-    }
-  modal('סטטיסטיקות', h('div', {},
-    h('div', { class: 'statgrid' },
-      h('div', {}, h('b', {}, streak.cur), h('span', {}, 'רצף נוכחי')),
-      h('div', {}, h('b', {}, streak.best), h('span', {}, 'רצף שיא')),
-      h('div', {}, h('b', {}, rows.length ? Object.values(stats).flatMap(m => Object.values(m)).reduce((a, s) => a + s.played, 0) : 0), h('span', {}, 'משחקים'))),
-    pct ? h('p', { class: 'hint', style: 'text-align:center' }, `אחוזון ממוצע מול שחקנים אחרים: ${pct.avg}% (על סמך ${pct.n} אתגרים)`) : null,
-    rows.length ? h('table', { class: 'st' }, h('thead', {}, h('tr', {}, h('th', {}, 'משחק'), h('th', {}, 'שוחק'), h('th', {}, 'הצלחה'), h('th', {}, 'ציון ממוצע'))), h('tbody', {}, rows))
-      : h('p', {}, 'עדיין אין נתונים – שחקו את האתגר היומי הראשון! הרצף נספר בימים שבהם הושלם לפחות משחק יומי אחד.')));
+  const total = Object.values(stats).flatMap(m => Object.values(m)).reduce((a, s) => a + s.played, 0);
+  const cell = (num, label) => h('div', {}, h('b', {}, num), h('span', {}, label));
+  const summary = h('div', { class: 'statgrid' }, cell(streak.cur, 'רצף נוכחי'), cell(streak.best, 'רצף שיא'), cell(total, 'משחקים'),
+    cell(pct ? pct.avg + '%' : '–', 'אחוזון ממוצע'));
+  // לשונית לכל מצב (ברירת מחדל: המצב שנבחר כרגע) – 4 שורות במקום 12, בלי גלילה
+  let mode = store.getMode();
+  const list = h('div', { class: 'st-list' });
+  const tabs = h('div', { class: 'seg', role: 'group', 'aria-label': 'מצב' },
+    ...Object.entries(MODE_SHORT).map(([m, t]) => h('button', { type: 'button', 'data-m': m, onclick: () => { mode = m; render(); } }, t)));
+  function render() {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
+    list.replaceChildren(...GAMES.map(g => {
+      const s = stats[mode]?.[g.id];
+      return h('div', { class: 'st-row' }, h('b', {}, g.title),
+        s ? h('div', { class: 'st-nums' }, h('span', {}, h('i', {}, s.played), 'שוחק'), h('span', {}, h('i', {}, Math.round(100 * s.won / s.played) + '%'), 'הצלחה'),
+          h('span', {}, h('i', {}, Math.round(s.scoreSum / s.played)), 'ציון ממוצע'), h('span', {}, h('i', {}, Math.round(s.best)), 'שיא'))
+          : h('small', {}, 'עוד לא שוחק במצב הזה'));
+    }));
+  }
+  render();
+  modal('סטטיסטיקות', h('div', {}, summary, h('div', { class: 'st-tabs' }, tabs), list,
+    total ? null : h('p', { class: 'hint', style: 'text-align:center' }, 'שחקו את האתגר היומי הראשון! הרצף נספר בימים שבהם הושלם לפחות משחק יומי אחד.'),
+    pct ? h('p', { class: 'hint', style: 'text-align:center' }, `האחוזון הממוצע מחושב על ${pct.n} אתגרים שבהם יותר מ-30 שחקנים השתתפו.`) : null));
 }
 
 export function openSettings() {

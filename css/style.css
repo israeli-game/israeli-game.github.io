@@ -198,10 +198,60 @@ table.st td:first-child,table.st th:first-child{text-align:start}
 .cloud-card{text-align:center;display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .cloud-card .pct{font-size:1.05rem;color:var(--ocean)}
 .cloud-card .hint{margin:0}
-.bars{display:flex;align-items:flex-end;gap:4px;height:90px;padding:4px 2px 0;border-bottom:1.5px solid var(--sky)}
+.bars{direction:ltr;display:flex;align-items:flex-end;gap:4px;height:90px;padding:4px 2px 0;border-bottom:1.5px solid var(--sky)}
 .bar-col{flex:1;height:100%;display:flex;align-items:flex-end}
 .bar{width:100%;background:var(--sky);border-radius:5px 5px 0 0;transition:height .5s}
 .bar.me{background:var(--ocean)}
-.bar-axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ocean)}
+.bar-axis{direction:ltr;display:flex;justify-content:space-between;font-size:.72rem;color:var(--ocean)}
 .gg-result .cloud-card{background:#fff;color:var(--steel);border-radius:14px;padding:12px}
 .bar.est{opacity:.6}
+
+/* ---------- נוחות: כותרת דבוקה, חלונות כגיליון תחתון בנייד, פריסה דו-עמודית במחשב ---------- */
+.topbar{position:sticky;top:0;background:var(--frost);z-index:30}
+.result,.cloud-card{scroll-margin-top:76px}
+.result .cloud-card{border:0;border-top:1.5px solid var(--ice);border-radius:0;margin-top:12px;padding:12px 0 0;background:none}
+.st-tabs{display:flex;justify-content:center;margin:10px 0}
+.st-list{display:flex;flex-direction:column;gap:8px}
+.st-row{background:#fff;border:1.5px solid var(--sky);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.st-row small{color:var(--steel)}
+.st-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.st-nums span{font-size:.7rem;color:var(--steel);display:flex;flex-direction:column}
+.st-nums i{font-style:normal;font-weight:800;font-size:1.05rem;color:var(--ocean)}
+.statgrid{grid-template-columns:repeat(4,1fr)}
+@media (max-width:600px){
+  .modal-back{align-items:flex-end;padding:0}
+  .modal{width:100%;max-height:92vh;border-radius:22px 22px 0 0;border-bottom:0}
+  .modal-body{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media (min-width:900px){
+  .app:has(.game){--col:1040px}
+  .game{flex:none;display:grid;grid-template-columns:minmax(0,560px);justify-content:center;row-gap:0;align-items:start;grid-auto-rows:min-content}
+  .game>*{grid-column:1;margin-bottom:10px}
+  /* אחרי סיום: תיבת התוצאה לצד "הקובייה" של המשחק (מפה / רשימה / סמל) – באותה שורה, אותו רוחב ואותו גובה.
+     כפתורים, צ'יפים ושורת החיפוש נשארים במקומם בעמודת המשחק. */
+  .game:has(>.result:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;column-gap:18px}
+  .game>.result:not([hidden]){grid-column:2;grid-row:1;align-self:stretch;overflow:auto}
+  .game:has(>.map-box)>.result:not([hidden]){grid-row:2}
+  /* סמל הרשות: התוצאה לצד הסמל והניחושים נשארים צמודים מתחתיו (השורה האחרונה 1fr סופגת את גובה התוצאה) */
+  .game:has(>.emblem-wrap):has(>.result:not([hidden])){grid-template-rows:repeat(6,min-content) 1fr}
+  .game:has(>.emblem-wrap)>.result:not([hidden]){grid-row:2/span 6;align-self:start}
+  .game>.map-box{align-self:stretch}
+  .game>.result{display:flex;flex-direction:column}
+  .game>.result>*{flex:none}
+  .game>.result>.map-box{flex:1 1 auto;min-height:180px!important;height:auto}   /* המפה בתוצאה ממלאת את הגובה שנשאר */
+  .game .bars{height:64px}
+  /* לוח שהוא קופסה אחת (מצפון לדרום): הימנית בגודל התוכן שלה בלבד; השמאלית רחבה יותר – מפה גבוהה וצרה בצד, והטקסטים והסטטיסטיקה לידה */
+  .game:has(>.result:not([hidden])):has(>.panel:first-child){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .game>.panel:first-child{align-self:start}
+  /* אחרי סיום: קופסת הרשימה רחבה כמו התוצאה, באותו גובה, והכרטיסים ממורכזים בה לרוחב ולגובה */
+  .game:has(>.result:not([hidden]))>.panel:first-child{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:18px 26px}
+  /* המשחק נגמר (אין יותר גרירה) – מגדילים את הרשימה כולה יחד, כך שממלאת את הקובייה בלי שוליים מתים */
+  .game:has(>.result:not([hidden]))>.panel:first-child .ns-list{zoom:1.25}
+  .game:has(>.result:not([hidden]))>.panel:first-child .ns-ends{margin-bottom:8px}
+  .game>.result:has(>.map-box){display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.2fr);column-gap:16px;grid-template-rows:repeat(6,min-content) 1fr;align-content:start}
+  .game>.result:has(>.map-box)>*{grid-column:2}
+  .game>.result:has(>.map-box)>.map-box{grid-column:1;grid-row:1/span 7;align-self:stretch;min-height:340px!important;height:auto}
+  .game>.map-box{min-height:min(62vh,560px)}
+  .game>.result[hidden]{display:none}
+  .modal{width:min(100%,560px)}
+}

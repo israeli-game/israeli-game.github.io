@@ -1,5 +1,5 @@
 // נקודת כניסה + נתב (hash): #/  |  #/<game>  |  #/<game>/practice
-import { h } from './core/ui.js';
+import { h, revealResult } from './core/ui.js';
 import { loadWorld } from './core/entities.js';
 import * as store from './core/storage.js';
 import { makeRng } from './core/daily.js';
@@ -37,6 +37,7 @@ async function route() {
         if (!practice) { store.recordResult(game.id, mode, { win, score }); store.saveGame(game.id, mode, { done: true, win, score, summary }); }
         if (win) triggerCelebration();
         if (!practice) stopStats = showCloudStats(ctx, score);
+        revealResult(root);
       },
       goPractice, goDaily: () => { location.hash = `#/${game.id}`; },
       again: () => { if (practice) route(); else goPractice(); },
@@ -44,6 +45,7 @@ async function route() {
     let stopStats = () => {};
     const gameCleanup = await mod.mount(root, ctx);
     if (!practice && ctx.state.done) stopStats = showCloudStats(ctx, ctx.state.score);   // חזרה למשחק שכבר הסתיים היום
+    if (!practice && ctx.state.done) revealResult(root, 700);
     cleanup = () => { stopStats(); gameCleanup?.(); };
   } catch (err) {
     console.error(err);

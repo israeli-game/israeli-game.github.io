@@ -3,6 +3,7 @@
 # משתמש בהתחברות של gh (צריך להיות מחובר: gh auth status)
 set -e
 cd "$(dirname "$0")"
+python3 tools/stamp.py   # גרסה לכל קובץ (מונע קבצים מעורבים בדפדפן)
 git add .
 git commit -m "${1:-עדכון}" || echo "אין שינויים חדשים לשמירה"
 TOKEN=$(gh auth token)

@@ -112,8 +112,7 @@ export async function mount(root, ctx) {
       map.top.append(svgEl('circle', { cx: x, cy: y, r: 1.8, fill: '#3F5F7F', stroke: '#fff', 'stroke-width': .5 }),
         svgEl('text', { class: 'lbl', x: x + 3, y: y - 1.5, style: 'font-size:9px;text-anchor:start' }, `${i + 1}. ${byId[id].name}`));
     });
-    const ys = correct.map(id => project(byId[id].lat, byId[id].lng)[1]);
-    map.fitBox({ x0: 0, x1: 95, y0: Math.min(...ys) - 12, y1: Math.max(...ys) + 12 }, { pad: 14, animate: false });
+    map.fitOutline({ animate: false });
   }
   if (st.done) reveal(st.pct ?? percent());
   return () => {};
