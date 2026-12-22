@@ -41,7 +41,7 @@ export async function mount(root, ctx) {
   const msg = h('div', { class: 'msg' }, 'סדרו מהצפוני (למעלה) לדרומי (למטה). יש ניסיון אחד בלבד.');
   const checkBtn = h('button', { class: 'btn primary', onclick: check }, 'בדוק סידור');
   const resultBox = h('div', { class: 'panel result', hidden: true });
-  root.append(h('div', { class: 'panel' }, h('div', { class: 'ns-ends' }, h('span', {}, '⬆ הכי צפוני'), h('span', {}, 'הכי דרומי ⬇')), listEl),
+  root.append(h('div', { class: 'panel' }, h('div', { class: 'ns-ends' }, h('span', {}, '↑ הכי צפוני'), h('span', {}, 'הכי דרומי ↓')), listEl),
     msg, h('div', { class: 'share-row', style: 'margin-top:0' }, checkBtn), resultBox);
 
   const cards = {};

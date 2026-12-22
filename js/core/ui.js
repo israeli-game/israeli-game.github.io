@@ -37,10 +37,13 @@ export const shake = el => { el.classList.remove('shake'); void el.offsetWidth; 
 
 // אחרי סיום משחק: גוללים אוטומטית לתיבת התוצאה אם היא מחוץ למסך (במחשב, כשהיא בעמודה הצדדית, לא צריך)
 export function revealResult(root, delay = 450) {
-  setTimeout(() => {
+  // גולל לתחילת אזור התוצאה (הפתרון + הסטטיסטיקה). מופעל בשני שלבים: מיד, ושוב אחרי שכרטיס הסטטיסטיקה נטען.
+  const go = (first) => setTimeout(() => {
     const el = [...root.querySelectorAll('.result')].find(r => !r.hidden);
     if (!el) return;
     const r = el.getBoundingClientRect();
-    if (r.top > innerHeight * 0.55 || r.bottom < 60) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, delay);
+    const off = r.top > innerHeight * 0.25 || r.bottom < 60 || (first && r.bottom > innerHeight + 20);
+    if (off) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, first ? delay : delay + 1400);
+  go(true); go(false);
 }
