@@ -39,7 +39,7 @@ export async function mount(root, ctx) {
   const controls = h('div', { class: 'panel', style: 'display:flex;flex-direction:column;gap:8px' }, msg, search.root);
   root.append(h('div', { class: 'toolbar' }, counter, h('div', { style: 'display:flex;gap:6px' }, hintBtn, giveUpBtn)), mapBox, chips, controls, resultBox);
 
-  const map = createMap(mapBox, { onTransform: updateLabels });
+  const map = createMap(mapBox, { onTransform: updateLabels, water: '#8ED6EE' });
   const zoomCtl = h('div', { class: 'map-ctrl' }, h('button', { 'aria-label': 'הגדל', onclick: map.zoomIn }, '+'), h('button', { 'aria-label': 'הקטן', onclick: map.zoomOut }, '−'));
   mapBox.append(zoomCtl);
 

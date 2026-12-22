@@ -5,7 +5,18 @@ import { israelDate } from './daily.js';
 import * as store from './storage.js';
 import { submitResult, fetchSummary, bucketOf, keyOf, BUCKETS } from './firebase.js';
 
-const MIN_PLAYERS = 5;
+const FADE = 30;   // עד כמה שחקנים אמיתיים ההערכה ההתחלתית מתמזגת איתם (ונעלמת בהדרגה)
+// התפלגות התחלתית משוערת לכל משחק (עשרה עשירוני ציון, מנמוך לגבוה) – משמשת רק להצגה, לא נשמרת בענן
+const PRIOR = {
+  northsouth: [1, 1, 2, 3, 5, 8, 12, 16, 18, 34],
+  emblem: [0, 2, 3, 4, 6, 9, 13, 16, 20, 27],
+  jerusalem: [8, 1, 2, 3, 5, 9, 14, 18, 22, 18],
+  whereami: [3, 5, 8, 12, 15, 17, 16, 12, 8, 4],
+};
+export function blend(real, game) {
+  const n = real.reduce((a, b) => a + b, 0), mass = Math.max(0, FADE - n), pr = PRIOR[game] || PRIOR.whereami, tot = pr.reduce((a, b) => a + b, 0);
+  return real.map((c, i) => c + pr[i] * mass / tot);
+}
 const MODE_NAME = { cities: 'ערים', extended: 'ערים + מועצות', all: 'הכל' };
 
 // אחוז השחקנים האחרים שהתוצאה שלי טובה מהם (שוויון נחשב חצי)
@@ -16,18 +27,18 @@ export function percentile(hist, mine) {
   return Math.round(100 * (below + same / 2) / others);
 }
 
-export function buildCard({ hist, mine, mode }) {
-  const n = hist.reduce((a, b) => a + b, 0);
-  if (n < MIN_PLAYERS) return h('div', { class: 'panel cloud-card' }, h('b', {}, 'אתם בין הראשונים היום'),
-    h('p', { class: 'hint' }, `עד כה ${n === 1 ? 'שחקן אחד' : n + ' שחקנים'} במצב "${MODE_NAME[mode]}". כשיצטרפו עוד שחקנים תראו כאן איפה אתם ביחס אליהם.`));
+export function buildCard({ hist, real, mine, mode }) {
+  const n = real.reduce((a, b) => a + b, 0), est = n < FADE;
   const pct = percentile(hist, mine), max = Math.max(...hist);
-  const bars = hist.map((c, i) => h('div', { class: 'bar-col', title: `${c} שחקנים` },
-    h('div', { class: `bar${i === mine ? ' me' : ''}`, style: `height:${Math.max(4, Math.round(100 * c / max))}%` })));
+  const bars = hist.map((c, i) => h('div', { class: 'bar-col', title: est ? '' : `${c} שחקנים` },
+    h('div', { class: `bar${i === mine ? ' me' : ''}${est ? ' est' : ''}`, style: `height:${Math.max(4, Math.round(100 * c / max))}%` })));
   return h('div', { class: 'panel cloud-card' },
-    h('b', { class: 'pct' }, `הצלחתם יותר מ-${pct}% מהשחקנים היום`),
+    h('b', { class: 'pct' }, `${est ? 'בערך ' : ''}הצלחתם יותר מ-${pct}% מהשחקנים${pct >= 50 ? ' 🎉' : ''}`),
     h('div', { class: 'bars', role: 'img', 'aria-label': 'התפלגות הציונים של השחקנים' }, bars),
     h('div', { class: 'bar-axis' }, h('span', {}, 'ציון נמוך'), h('span', {}, 'ציון גבוה')),
-    h('p', { class: 'hint' }, `${n} שחקנים השלימו את האתגר היום (מצב "${MODE_NAME[mode]}"). העמודה הכהה – אתם.`));
+    h('p', { class: 'hint' }, est
+      ? `הערכה ראשונית – עד כה ${n === 1 ? 'שחקן אחד' : n + ' שחקנים'} במצב "${MODE_NAME[mode]}". ככל שיצטרפו עוד שחקנים התמונה תהיה מדויקת יותר. העמודה הכהה – אתם.`
+      : `${n} שחקנים השלימו את האתגר היום (מצב "${MODE_NAME[mode]}"). העמודה הכהה – אתם.`));
 }
 
 // איפה להכניס את הכרטיס: בתוך מסך הסיכום של "איפה אני" (שכבה מלאה), אחרת מתחת לתיבת התוצאה, אחרת בסוף המשחק
@@ -58,9 +69,8 @@ export function showCloudStats(ctx, score) {
     const sum = await fetchSummary({ date, game, mode });
     if (!sum || dead || my !== seq) return;
     if (sum.n === 0 || sum.h[mine] === 0) { sum.h[mine]++; sum.n++; }  // התוצאה שלי עוד לא נספרה (שליחה נכשלה) – מציגים כאילו כן
-    const pct = percentile(sum.h, mine);
-    if (sum.n >= MIN_PLAYERS) store.setPct(key, pct);
-    card = buildCard({ hist: sum.h, mine, mode });
+    if (sum.n >= FADE) store.setPct(key, percentile(sum.h, mine));   // אחוזון אישי נשמר רק מנתונים אמיתיים
+    card = buildCard({ hist: blend(sum.h, game), real: sum.h, mine, mode });
     place(root, card);
     // המשחק יכול לצייר מחדש את מסך הסיום אחרי שהכרטיס נכנס – מוודאים שהוא נשאר
     let raf = 0;

@@ -204,3 +204,4 @@ table.st td:first-child,table.st th:first-child{text-align:start}
 .bar.me{background:var(--ocean)}
 .bar-axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ocean)}
 .gg-result .cloud-card{background:#fff;color:var(--steel);border-radius:14px;padding:12px}
+.bar.est{opacity:.6}
