@@ -18,13 +18,13 @@ export function percentile(hist, mine) {
 
 export function buildCard({ hist, mine, mode }) {
   const n = hist.reduce((a, b) => a + b, 0);
-  if (n < MIN_PLAYERS) return h('div', { class: 'panel cloud-card' }, h('b', {}, 'אתם בין הראשונים היום 🌅'),
+  if (n < MIN_PLAYERS) return h('div', { class: 'panel cloud-card' }, h('b', {}, 'אתם בין הראשונים היום'),
     h('p', { class: 'hint' }, `עד כה ${n === 1 ? 'שחקן אחד' : n + ' שחקנים'} במצב "${MODE_NAME[mode]}". כשיצטרפו עוד שחקנים תראו כאן איפה אתם ביחס אליהם.`));
   const pct = percentile(hist, mine), max = Math.max(...hist);
   const bars = hist.map((c, i) => h('div', { class: 'bar-col', title: `${c} שחקנים` },
     h('div', { class: `bar${i === mine ? ' me' : ''}`, style: `height:${Math.max(4, Math.round(100 * c / max))}%` })));
   return h('div', { class: 'panel cloud-card' },
-    h('b', { class: 'pct' }, pct >= 50 ? `הצלחתם יותר מ-${pct}% מהשחקנים היום 🎉` : `הצלחתם יותר מ-${pct}% מהשחקנים היום`),
+    h('b', { class: 'pct' }, `הצלחתם יותר מ-${pct}% מהשחקנים היום`),
     h('div', { class: 'bars', role: 'img', 'aria-label': 'התפלגות הציונים של השחקנים' }, bars),
     h('div', { class: 'bar-axis' }, h('span', {}, 'ציון נמוך'), h('span', {}, 'ציון גבוה')),
     h('p', { class: 'hint' }, `${n} שחקנים השלימו את האתגר היום (מצב "${MODE_NAME[mode]}"). העמודה הכהה – אתם.`));
