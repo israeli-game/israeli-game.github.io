@@ -1,0 +1,48 @@
+// נקודת כניסה + נתב (hash): #/  |  #/<game>  |  #/<game>/practice
+import { h } from './core/ui.js';
+import { loadWorld } from './core/entities.js';
+import * as store from './core/storage.js';
+import { makeRng } from './core/daily.js';
+import { triggerCelebration } from './core/confetti.js';
+import { mountHub, topbar } from './hub.js';
+import { openHelp } from './dialogs.js';
+import { GAMES } from './games/registry.js';
+
+const app = document.getElementById('app');
+let cleanup = null, world = null;
+
+async function route() {
+  cleanup?.(); cleanup = null;
+  const [, id, sub] = location.hash.split('/');
+  const game = GAMES.find(g => g.id === id);
+  document.body.classList.remove('in-game');
+  if (!game) { cleanup = mountHub(app); return; }
+
+  const practice = sub === 'practice', mode = store.getMode();
+  const root = h('div', { class: 'game' });
+  const goPractice = () => { location.hash = `#/${game.id}/practice`; };
+  const title = game.title + (practice ? ' · אימון' : '');
+  app.replaceChildren(topbar({ title, back: true, onHelp: () => openHelp(game) }), root);
+  window.scrollTo(0, 0);
+  try {
+    world ??= await loadWorld();
+    const mod = await game.load();
+    const ctx = {
+      world, mode, practice, game, root, rng: makeRng(game.id, mode, practice),
+      state: practice ? {} : store.getGame(game.id, mode),
+      save: patch => { if (!practice) store.saveGame(game.id, mode, patch); },
+      finish: ({ win, score = 0, summary }) => {
+        if (!practice) { store.recordResult(game.id, mode, { win, score }); store.saveGame(game.id, mode, { done: true, win, score, summary }); }
+        if (win) triggerCelebration();
+      },
+      goPractice, goDaily: () => { location.hash = `#/${game.id}`; },
+      again: () => { if (practice) route(); else goPractice(); },
+    };
+    cleanup = await mod.mount(root, ctx);
+  } catch (err) {
+    console.error(err);
+    root.replaceChildren(h('div', { class: 'panel msg err' }, 'משהו השתבש בטעינת המשחק. נסו לרענן את הדף.', h('br'), String(err.message || err)));
+  }
+}
+addEventListener('hashchange', route);
+route();

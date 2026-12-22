@@ -1,0 +1,38 @@
+// שמירה מקומית (localStorage): הגדרות, התקדמות יומית, סטטיסטיקות ורצף.
+// שלב 2 (Supabase): אפשר להחליף את load/save במימוש שמסנכרן לענן מבלי לגעת במשחקים.
+import { israelDate, israelYesterday } from './daily.js';
+const KEY = 'israeli.v1';
+const fresh = () => ({ settings: { mode: 'cities' }, days: {}, stats: {}, streak: { cur: 0, best: 0, last: null } });
+let data;
+try { data = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { data = fresh(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* מצב פרטי/מלא */ } };
+
+export const getMode = () => data.settings.mode;
+export const setMode = m => { data.settings.mode = m; save(); };
+
+const slot = (game, mode, date = israelDate()) => ((data.days[date] ??= {})[mode] ??= {})[game] ??= {};
+export const getGame = (game, mode) => slot(game, mode);
+export function saveGame(game, mode, patch) { Object.assign(slot(game, mode), patch); save(); }
+
+export function dayProgress(mode, date = israelDate()) {
+  const d = data.days[date]?.[mode] || {};
+  return { done: Object.values(d).filter(g => g.done).length, games: d };
+}
+
+// רושם סיום משחק יומי (לא אימון): סטטיסטיקות + רצף
+export function recordResult(game, mode, { win, score = 0 }) {
+  const s = ((data.stats[mode] ??= {})[game] ??= { played: 0, won: 0, scoreSum: 0, best: 0 });
+  s.played++; if (win) s.won++; s.scoreSum += score; s.best = Math.max(s.best, score);
+  const today = israelDate(), st = data.streak;
+  if (st.last !== today) {
+    st.cur = st.last === israelYesterday() ? st.cur + 1 : 1;
+    st.best = Math.max(st.best, st.cur); st.last = today;
+  }
+  save();
+}
+export function streak() {
+  const st = data.streak;
+  return (st.last === israelDate() || st.last === israelYesterday()) ? st.cur : 0;
+}
+export const stats = () => ({ stats: data.stats, streak: { ...data.streak, cur: streak() } });
+export function resetAll() { data = fresh(); save(); }

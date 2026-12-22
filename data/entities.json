@@ -1,0 +1,2083 @@
+[
+{
+"id": "jerusalem",
+"name": "ירושלים",
+"aliases": [
+"י-ם",
+"ירושלם"
+],
+"type": "city",
+"district": "ירושלים",
+"lat": 31.7683,
+"lng": 35.2137,
+"core": true,
+"emblem": "assets/emblems/jerusalem.png",
+"emblemLicense": "Public domain",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Jerusalem_emblem.svg"
+},
+{
+"id": "tel-aviv",
+"name": "תל אביב-יפו",
+"aliases": [
+"תל אביב",
+"ת\"א",
+"תל אביב יפו",
+"יפו",
+"תא"
+],
+"type": "city",
+"district": "תל אביב",
+"lat": 32.0853,
+"lng": 34.7818,
+"core": true,
+"emblem": "assets/emblems/tel-aviv.png",
+"emblemLicense": "Public domain",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Emblem_of_Tel_Aviv.svg"
+},
+{
+"id": "haifa",
+"name": "חיפה",
+"aliases": [],
+"type": "city",
+"district": "חיפה",
+"lat": 32.794,
+"lng": 34.9896,
+"core": true,
+"emblem": "assets/emblems/haifa.png",
+"emblemLicense": "CC0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Haifa.svg"
+},
+{
+"id": "rishon",
+"name": "ראשון לציון",
+"aliases": [
+"ראשל\"צ",
+"ראשלצ",
+"ראשון"
+],
+"type": "city",
+"district": "מרכז",
+"lat": 31.973,
+"lng": 34.7925,
+"core": true,
+"emblem": "assets/emblems/rishon.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Rishon_leZion_Coat_of_Arms.svg"
+},
+{
+"id": "petah-tikva",
+"name": "פתח תקווה",
+"aliases": [
+"פתח תקוה",
+"פ\"ת",
+"פת"
+],
+"type": "city",
+"district": "מרכז",
+"lat": 32.084,
+"lng": 34.8878,
+"core": true,
+"emblem": "assets/emblems/petah-tikva.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Petah-Tiqua.svg"
+},
+{
+"id": "ashdod",
+"name": "אשדוד",
+"aliases": [],
+"type": "city",
+"district": "דרום",
+"lat": 31.8044,
+"lng": 34.6553,
+"core": true,
+"emblem": "assets/emblems/ashdod.png",
+"emblemLicense": "CC0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:City_of_Ashdod%2C_Israel_%E2%80%94_60th_anniversary_logo_with_COA_%E2%80%94_colorful.svg"
+},
+{
+"id": "netanya",
+"name": "נתניה",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 32.3215,
+"lng": 34.8532,
+"core": true,
+"emblem": "assets/emblems/netanya.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:NetanyaCoa.svg"
+},
+{
+"id": "beer-sheva",
+"name": "באר שבע",
+"aliases": [
+"ב\"ש",
+"בארשבע",
+"באר-שבע"
+],
+"type": "city",
+"district": "דרום",
+"lat": 31.2518,
+"lng": 34.7913,
+"core": true,
+"emblem": "assets/emblems/beer-sheva.png",
+"emblemLicense": "Public domain",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Beersheba.svg"
+},
+{
+"id": "bnei-brak",
+"name": "בני ברק",
+"aliases": [],
+"type": "city",
+"district": "תל אביב",
+"lat": 32.0807,
+"lng": 34.8338,
+"core": true,
+"emblem": "assets/emblems/bnei-brak.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Bnei-Brak.svg"
+},
+{
+"id": "holon",
+"name": "חולון",
+"aliases": [],
+"type": "city",
+"district": "תל אביב",
+"lat": 32.0158,
+"lng": 34.7874,
+"core": true,
+"emblem": "assets/emblems/holon.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Holon.svg"
+},
+{
+"id": "ramat-gan",
+"name": "רמת גן",
+"aliases": [
+"ר\"ג"
+],
+"type": "city",
+"district": "תל אביב",
+"lat": 32.0684,
+"lng": 34.8248,
+"core": true,
+"emblem": "assets/emblems/ramat-gan.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ramat_Gan.svg"
+},
+{
+"id": "ashkelon",
+"name": "אשקלון",
+"aliases": [],
+"type": "city",
+"district": "דרום",
+"lat": 31.6688,
+"lng": 34.5743,
+"core": true,
+"emblem": "assets/emblems/ashkelon.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ashqelon.svg"
+},
+{
+"id": "rehovot",
+"name": "רחובות",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 31.8928,
+"lng": 34.8113,
+"core": true,
+"emblem": "assets/emblems/rehovot.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Rehovot_COA.svg"
+},
+{
+"id": "bat-yam",
+"name": "בת ים",
+"aliases": [],
+"type": "city",
+"district": "תל אביב",
+"lat": 32.0231,
+"lng": 34.7503,
+"core": true,
+"emblem": "assets/emblems/bat-yam.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Bat-Yam.svg"
+},
+{
+"id": "beit-shemesh",
+"name": "בית שמש",
+"aliases": [],
+"type": "city",
+"district": "ירושלים",
+"lat": 31.747,
+"lng": 34.9881,
+"core": true,
+"emblem": "assets/emblems/beit-shemesh.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Beit_Shemesh.svg"
+},
+{
+"id": "kfar-saba",
+"name": "כפר סבא",
+"aliases": [
+"כפ\"ס"
+],
+"type": "city",
+"district": "מרכז",
+"lat": 32.175,
+"lng": 34.9066,
+"core": true,
+"emblem": "assets/emblems/kfar-saba.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Kfar_Saba_COA.svg"
+},
+{
+"id": "herzliya",
+"name": "הרצליה",
+"aliases": [],
+"type": "city",
+"district": "תל אביב",
+"lat": 32.1624,
+"lng": 34.8447,
+"core": true,
+"emblem": "assets/emblems/herzliya.png",
+"emblemLicense": "Public domain",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Herzliya.svg"
+},
+{
+"id": "hadera",
+"name": "חדרה",
+"aliases": [],
+"type": "city",
+"district": "חיפה",
+"lat": 32.434,
+"lng": 34.9196,
+"core": true,
+"emblem": "assets/emblems/hadera.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Hadera_COA.png"
+},
+{
+"id": "modiin",
+"name": "מודיעין-מכבים-רעות",
+"aliases": [
+"מודיעין",
+"מכבים רעות"
+],
+"type": "city",
+"district": "מרכז",
+"lat": 31.8969,
+"lng": 35.0104,
+"core": true,
+"emblem": "assets/emblems/modiin.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Modiin.svg"
+},
+{
+"id": "nazareth",
+"name": "נצרת",
+"aliases": [],
+"type": "city",
+"district": "צפון",
+"lat": 32.6996,
+"lng": 35.3035,
+"core": true,
+"emblem": "assets/emblems/nazareth.png",
+"emblemLicense": "Public domain",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:NAZARET_COA.png"
+},
+{
+"id": "lod",
+"name": "לוד",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 31.9515,
+"lng": 34.8955,
+"core": true,
+"emblem": "assets/emblems/lod.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Lod.svg"
+},
+{
+"id": "raanana",
+"name": "רעננה",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 32.1848,
+"lng": 34.8713,
+"core": true,
+"emblem": "assets/emblems/raanana.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Raanana.svg"
+},
+{
+"id": "ramla",
+"name": "רמלה",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 31.9298,
+"lng": 34.8662,
+"core": true,
+"emblem": "assets/emblems/ramla.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Ramla.svg"
+},
+{
+"id": "rosh-haayin",
+"name": "ראש העין",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 32.0956,
+"lng": 34.9565,
+"core": true,
+"emblem": "assets/emblems/rosh-haayin.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Rosh_HaAyin.svg"
+},
+{
+"id": "hod-hasharon",
+"name": "הוד השרון",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 32.15,
+"lng": 34.8886,
+"core": true,
+"emblem": "assets/emblems/hod-hasharon.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Hod_HaSharon.svg"
+},
+{
+"id": "givatayim",
+"name": "גבעתיים",
+"aliases": [],
+"type": "city",
+"district": "תל אביב",
+"lat": 32.0722,
+"lng": 34.812,
+"core": true,
+"emblem": "assets/emblems/givatayim.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Givatayim.svg"
+},
+{
+"id": "kiryat-ata",
+"name": "קריית אתא",
+"aliases": [
+"קרית אתא"
+],
+"type": "city",
+"district": "חיפה",
+"lat": 32.8113,
+"lng": 35.113,
+"core": true,
+"emblem": "assets/emblems/kiryat-ata.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Kiryat_Ata.svg"
+},
+{
+"id": "nahariya",
+"name": "נהריה",
+"aliases": [],
+"type": "city",
+"district": "צפון",
+"lat": 33.0089,
+"lng": 35.0981,
+"core": true,
+"emblem": "assets/emblems/nahariya.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Nahariya_logo.svg"
+},
+{
+"id": "akko",
+"name": "עכו",
+"aliases": [
+"עכו העתיקה"
+],
+"type": "city",
+"district": "צפון",
+"lat": 32.9281,
+"lng": 35.0765,
+"core": true,
+"emblem": "assets/emblems/akko.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Acre%2C_Israel.svg"
+},
+{
+"id": "eilat",
+"name": "אילת",
+"aliases": [],
+"type": "city",
+"district": "דרום",
+"lat": 29.5577,
+"lng": 34.9519,
+"core": true,
+"emblem": "assets/emblems/eilat.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Eilat.svg"
+},
+{
+"id": "afula",
+"name": "עפולה",
+"aliases": [],
+"type": "city",
+"district": "צפון",
+"lat": 32.6078,
+"lng": 35.2897,
+"core": true,
+"emblem": "assets/emblems/afula.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Afula.svg"
+},
+{
+"id": "tiberias",
+"name": "טבריה",
+"aliases": [],
+"type": "city",
+"district": "צפון",
+"lat": 32.7959,
+"lng": 35.53,
+"core": true,
+"emblem": "assets/emblems/tiberias.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Tiberias.svg"
+},
+{
+"id": "karmiel",
+"name": "כרמיאל",
+"aliases": [],
+"type": "city",
+"district": "צפון",
+"lat": 32.919,
+"lng": 35.2957,
+"core": true,
+"emblem": "assets/emblems/karmiel.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Karmiel_COA.svg"
+},
+{
+"id": "safed",
+"name": "צפת",
+"aliases": [
+"צפת העתיקה"
+],
+"type": "city",
+"district": "צפון",
+"lat": 32.9646,
+"lng": 35.496,
+"core": true,
+"emblem": "assets/emblems/safed.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Safed.svg"
+},
+{
+"id": "kiryat-gat",
+"name": "קריית גת",
+"aliases": [
+"קרית גת"
+],
+"type": "city",
+"district": "דרום",
+"lat": 31.61,
+"lng": 34.7642,
+"core": true,
+"emblem": "assets/emblems/kiryat-gat.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Kiryat_Gat_COA.svg"
+},
+{
+"id": "kiryat-shmona",
+"name": "קריית שמונה",
+"aliases": [
+"קרית שמונה",
+"קריית שמונה"
+],
+"type": "city",
+"district": "צפון",
+"lat": 33.2074,
+"lng": 35.5693,
+"core": true,
+"emblem": "assets/emblems/kiryat-shmona.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Kiryat_Shmona.png"
+},
+{
+"id": "yavne",
+"name": "יבנה",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 31.878,
+"lng": 34.739,
+"core": true,
+"emblem": "assets/emblems/yavne.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Yavne.svg"
+},
+{
+"id": "nes-ziona",
+"name": "נס ציונה",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 31.9293,
+"lng": 34.7987,
+"core": true,
+"emblem": "assets/emblems/nes-ziona.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ness_Ziona.svg"
+},
+{
+"id": "kiryat-motzkin",
+"name": "קריית מוצקין",
+"aliases": [
+"קרית מוצקין"
+],
+"type": "city",
+"district": "חיפה",
+"lat": 32.8374,
+"lng": 35.0775,
+"core": true,
+"emblem": "assets/emblems/kiryat-motzkin.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Kiryat_Motzkin_COA.png"
+},
+{
+"id": "kiryat-bialik",
+"name": "קריית ביאליק",
+"aliases": [
+"קרית ביאליק"
+],
+"type": "city",
+"district": "חיפה",
+"lat": 32.8275,
+"lng": 35.085,
+"core": true,
+"emblem": "assets/emblems/kiryat-bialik.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Kiryat_Bialik.svg"
+},
+{
+"id": "kiryat-yam",
+"name": "קריית ים",
+"aliases": [
+"קרית ים"
+],
+"type": "city",
+"district": "חיפה",
+"lat": 32.8497,
+"lng": 35.0692,
+"core": true,
+"emblem": "assets/emblems/kiryat-yam.png",
+"emblemLicense": "Public domain",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Kiryat_Yam_COA.svg"
+},
+{
+"id": "kiryat-ono",
+"name": "קריית אונו",
+"aliases": [
+"קרית אונו"
+],
+"type": "city",
+"district": "תל אביב",
+"lat": 32.063,
+"lng": 34.8556,
+"core": true,
+"emblem": "assets/emblems/kiryat-ono.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:%D7%A1%D7%9E%D7%9C_%D7%A7%D7%A8%D7%99%D7%99%D7%AA_%D7%90%D7%95%D7%A0%D7%95.svg"
+},
+{
+"id": "or-yehuda",
+"name": "אור יהודה",
+"aliases": [],
+"type": "city",
+"district": "תל אביב",
+"lat": 32.0289,
+"lng": 34.8517,
+"core": true,
+"emblem": "assets/emblems/or-yehuda.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Or_Yehuda_COA.svg"
+},
+{
+"id": "or-akiva",
+"name": "אור עקיבא",
+"aliases": [],
+"type": "city",
+"district": "חיפה",
+"lat": 32.5064,
+"lng": 34.9186,
+"core": true,
+"emblem": "assets/emblems/or-akiva.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:OR_Akiva_COA.png"
+},
+{
+"id": "netivot",
+"name": "נתיבות",
+"aliases": [],
+"type": "city",
+"district": "דרום",
+"lat": 31.4231,
+"lng": 34.5895,
+"core": true,
+"emblem": "assets/emblems/netivot.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Netivot.svg"
+},
+{
+"id": "ofakim",
+"name": "אופקים",
+"aliases": [],
+"type": "city",
+"district": "דרום",
+"lat": 31.3141,
+"lng": 34.6203,
+"core": true,
+"emblem": "assets/emblems/ofakim.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ofakim.svg"
+},
+{
+"id": "sderot",
+"name": "שדרות",
+"aliases": [],
+"type": "city",
+"district": "דרום",
+"lat": 31.525,
+"lng": 34.5967,
+"core": true,
+"emblem": "assets/emblems/sderot.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Sderot.svg"
+},
+{
+"id": "dimona",
+"name": "דימונה",
+"aliases": [],
+"type": "city",
+"district": "דרום",
+"lat": 31.07,
+"lng": 35.0333,
+"core": true,
+"emblem": "assets/emblems/dimona.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Dimona_COA.svg"
+},
+{
+"id": "arad",
+"name": "ערד",
+"aliases": [],
+"type": "city",
+"district": "דרום",
+"lat": 31.2589,
+"lng": 35.2128,
+"core": true,
+"emblem": "assets/emblems/arad.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Arad.svg"
+},
+{
+"id": "yokneam",
+"name": "יקנעם עילית",
+"aliases": [
+"יקנעם"
+],
+"type": "city",
+"district": "צפון",
+"lat": 32.6597,
+"lng": 35.1078,
+"core": true,
+"emblem": null
+},
+{
+"id": "tirat-carmel",
+"name": "טירת כרמל",
+"aliases": [
+"טירת הכרמל"
+],
+"type": "city",
+"district": "חיפה",
+"lat": 32.76,
+"lng": 34.9722,
+"core": true,
+"emblem": "assets/emblems/tirat-carmel.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Tirat_Karmel.svg"
+},
+{
+"id": "nesher",
+"name": "נשר",
+"aliases": [],
+"type": "city",
+"district": "חיפה",
+"lat": 32.7708,
+"lng": 35.0417,
+"core": true,
+"emblem": "assets/emblems/nesher.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Nesher.svg"
+},
+{
+"id": "migdal-haemek",
+"name": "מגדל העמק",
+"aliases": [],
+"type": "city",
+"district": "צפון",
+"lat": 32.6784,
+"lng": 35.24,
+"core": true,
+"emblem": "assets/emblems/migdal-haemek.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Migdal_Haemek.svg"
+},
+{
+"id": "beit-shean",
+"name": "בית שאן",
+"aliases": [],
+"type": "city",
+"district": "צפון",
+"lat": 32.4975,
+"lng": 35.499,
+"core": true,
+"emblem": "assets/emblems/beit-shean.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Bet_Shean_COA.png"
+},
+{
+"id": "maalot",
+"name": "מעלות-תרשיחא",
+"aliases": [
+"מעלות",
+"תרשיחא",
+"מעלות תרשיחא"
+],
+"type": "city",
+"district": "צפון",
+"lat": 33.0167,
+"lng": 35.2706,
+"core": true,
+"emblem": "assets/emblems/maalot.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ma%27alot_Tarshiha.svg"
+},
+{
+"id": "tayibe",
+"name": "טייבה",
+"aliases": [
+"טיבה"
+],
+"type": "city",
+"district": "מרכז",
+"lat": 32.2661,
+"lng": 35.0089,
+"core": true,
+"emblem": "assets/emblems/tayibe.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Taybe_COA.png"
+},
+{
+"id": "tira",
+"name": "טירה",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 32.2333,
+"lng": 34.95,
+"core": true,
+"emblem": "assets/emblems/tira.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Al-Tira_%28Israel%29.svg"
+},
+{
+"id": "qalansawe",
+"name": "קלנסווה",
+"aliases": [
+"קלנסוואה"
+],
+"type": "city",
+"district": "מרכז",
+"lat": 32.2833,
+"lng": 34.9833,
+"core": true,
+"emblem": "assets/emblems/qalansawe.png",
+"emblemLicense": "CC BY 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Qalansawe_COA.png"
+},
+{
+"id": "umm-al-fahm",
+"name": "אום אל-פחם",
+"aliases": [
+"אום אל פחם",
+"אום אלפחם"
+],
+"type": "city",
+"district": "חיפה",
+"lat": 32.5167,
+"lng": 35.15,
+"core": true,
+"emblem": "assets/emblems/umm-al-fahm.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Umm_Al_Fahm.svg"
+},
+{
+"id": "sakhnin",
+"name": "סח'נין",
+"aliases": [
+"סכנין",
+"סחנין"
+],
+"type": "city",
+"district": "צפון",
+"lat": 32.865,
+"lng": 35.3,
+"core": true,
+"emblem": "assets/emblems/sakhnin.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Sakhnin_COA.png"
+},
+{
+"id": "shefa-amr",
+"name": "שפרעם",
+"aliases": [
+"שפרעם"
+],
+"type": "city",
+"district": "צפון",
+"lat": 32.8056,
+"lng": 35.17,
+"core": true,
+"emblem": null
+},
+{
+"id": "tamra",
+"name": "טמרה",
+"aliases": [],
+"type": "city",
+"district": "צפון",
+"lat": 32.8536,
+"lng": 35.1969,
+"core": true,
+"emblem": "assets/emblems/tamra.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Tamra_COA.png"
+},
+{
+"id": "baqa",
+"name": "באקה אל-גרבייה",
+"aliases": [
+"באקה אל גרבייה",
+"באקה"
+],
+"type": "city",
+"district": "חיפה",
+"lat": 32.4167,
+"lng": 35.0333,
+"core": true,
+"emblem": "assets/emblems/baqa.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Baqa_al-Gharbiyye.svg"
+},
+{
+"id": "rahat",
+"name": "רהט",
+"aliases": [],
+"type": "city",
+"district": "דרום",
+"lat": 31.3933,
+"lng": 34.7544,
+"core": true,
+"emblem": "assets/emblems/rahat.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Rahat.svg"
+},
+{
+"id": "kafr-qasim",
+"name": "כפר קאסם",
+"aliases": [
+"כפר קסם"
+],
+"type": "city",
+"district": "מרכז",
+"lat": 32.1139,
+"lng": 34.9764,
+"core": true,
+"emblem": "assets/emblems/kafr-qasim.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Kfar_Kasem.svg"
+},
+{
+"id": "kiryat-malakhi",
+"name": "קריית מלאכי",
+"aliases": [
+"קרית מלאכי"
+],
+"type": "city",
+"district": "דרום",
+"lat": 31.7292,
+"lng": 34.7467,
+"core": true,
+"emblem": "assets/emblems/kiryat-malakhi.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Kiryat_Malachi.svg"
+},
+{
+"id": "yehud",
+"name": "יהוד-מונוסון",
+"aliases": [
+"יהוד",
+"יהוד מונוסון"
+],
+"type": "city",
+"district": "מרכז",
+"lat": 32.0333,
+"lng": 34.8833,
+"core": true,
+"emblem": "assets/emblems/yehud.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Yehud-Monosson_%28blue%29.svg"
+},
+{
+"id": "ramat-hasharon",
+"name": "רמת השרון",
+"aliases": [],
+"type": "city",
+"district": "תל אביב",
+"lat": 32.146,
+"lng": 34.8394,
+"core": true,
+"emblem": "assets/emblems/ramat-hasharon.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ramat_Hasharon.svg"
+},
+{
+"id": "givat-shmuel",
+"name": "גבעת שמואל",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 32.0786,
+"lng": 34.8531,
+"core": true,
+"emblem": "assets/emblems/givat-shmuel.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Givat_Shmuel.svg"
+},
+{
+"id": "gedera",
+"name": "גדרה",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 31.8142,
+"lng": 34.7778,
+"core": true,
+"emblem": null
+},
+{
+"id": "ganei-tikva",
+"name": "גני תקווה",
+"aliases": [
+"גני תקוה"
+],
+"type": "city",
+"district": "מרכז",
+"lat": 32.06,
+"lng": 34.8733,
+"core": true,
+"emblem": null
+},
+{
+"id": "elad",
+"name": "אלעד",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 32.0522,
+"lng": 34.9506,
+"core": true,
+"emblem": "assets/emblems/elad.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Elad.svg"
+},
+{
+"id": "ariel",
+"name": "אריאל",
+"aliases": [],
+"type": "city",
+"district": "יו\"ש",
+"lat": 32.106,
+"lng": 35.169,
+"core": true,
+"emblem": null
+},
+{
+"id": "maale-adumim",
+"name": "מעלה אדומים",
+"aliases": [
+"מעלה אדומים"
+],
+"type": "city",
+"district": "יו\"ש",
+"lat": 31.777,
+"lng": 35.299,
+"core": true,
+"emblem": null
+},
+{
+"id": "beitar-illit",
+"name": "ביתר עילית",
+"aliases": [
+"ביתר"
+],
+"type": "city",
+"district": "יו\"ש",
+"lat": 31.6967,
+"lng": 35.1167,
+"core": true,
+"emblem": null
+},
+{
+"id": "modiin-illit",
+"name": "מודיעין עילית",
+"aliases": [],
+"type": "city",
+"district": "יו\"ש",
+"lat": 31.93,
+"lng": 35.0425,
+"core": true,
+"emblem": null
+},
+{
+"id": "harish",
+"name": "חריש",
+"aliases": [],
+"type": "city",
+"district": "חיפה",
+"lat": 32.46,
+"lng": 35.045,
+"core": true,
+"emblem": null
+},
+{
+"id": "beer-yaakov",
+"name": "באר יעקב",
+"aliases": [],
+"type": "city",
+"district": "מרכז",
+"lat": 31.94,
+"lng": 34.835,
+"core": true,
+"emblem": null
+},
+{
+"id": "maghar",
+"name": "מע'אר",
+"aliases": [
+"מראר",
+"מר'אר",
+"מגאר"
+],
+"type": "city",
+"district": "צפון",
+"lat": 32.89,
+"lng": 35.4,
+"core": true,
+"emblem": null
+},
+{
+"id": "nof-hagalil",
+"name": "נוף הגליל",
+"aliases": [
+"נצרת עילית"
+],
+"type": "city",
+"district": "צפון",
+"lat": 32.7,
+"lng": 35.32,
+"core": true,
+"emblem": "assets/emblems/nof-hagalil.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Nof_HaGalil.png"
+},
+{
+"id": "katzrin",
+"name": "קצרין",
+"aliases": [],
+"type": "local_council",
+"district": "גולן",
+"lat": 32.99,
+"lng": 35.69,
+"core": true,
+"emblem": null
+},
+{
+"id": "metula",
+"name": "מטולה",
+"aliases": [],
+"type": "local_council",
+"district": "צפון",
+"lat": 33.279,
+"lng": 35.578,
+"core": false,
+"emblem": null
+},
+{
+"id": "mitzpe-ramon",
+"name": "מצפה רמון",
+"aliases": [],
+"type": "local_council",
+"district": "דרום",
+"lat": 30.61,
+"lng": 34.8014,
+"core": false,
+"emblem": null
+},
+{
+"id": "efrat",
+"name": "אפרת",
+"aliases": [],
+"type": "local_council",
+"district": "יו\"ש",
+"lat": 31.6533,
+"lng": 35.155,
+"core": false,
+"emblem": null
+},
+{
+"id": "yeruham",
+"name": "ירוחם",
+"aliases": [],
+"type": "local_council",
+"district": "דרום",
+"lat": 30.9886,
+"lng": 34.9297,
+"core": false,
+"emblem": "assets/emblems/yeruham.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Yeruham.svg"
+},
+{
+"id": "binyamina",
+"name": "בנימינה-גבעת עדה",
+"aliases": [
+"בנימינה",
+"גבעת עדה"
+],
+"type": "local_council",
+"district": "חיפה",
+"lat": 32.52,
+"lng": 34.945,
+"core": false,
+"emblem": null
+},
+{
+"id": "kiryat-arba",
+"name": "קריית ארבע",
+"aliases": [
+"קרית ארבע"
+],
+"type": "local_council",
+"district": "יו\"ש",
+"lat": 31.5333,
+"lng": 35.1167,
+"core": false,
+"emblem": null
+},
+{
+"id": "givat-zeev",
+"name": "גבעת זאב",
+"aliases": [],
+"type": "local_council",
+"district": "יו\"ש",
+"lat": 31.86,
+"lng": 35.17,
+"core": false,
+"emblem": null
+},
+{
+"id": "mevaseret",
+"name": "מבשרת ציון",
+"aliases": [
+"מבשרת"
+],
+"type": "local_council",
+"district": "ירושלים",
+"lat": 31.802,
+"lng": 35.148,
+"core": false,
+"emblem": "assets/emblems/mevaseret.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Mevaseret_Zion2.svg"
+},
+{
+"id": "zichron",
+"name": "זכרון יעקב",
+"aliases": [
+"זיכרון יעקב"
+],
+"type": "local_council",
+"district": "חיפה",
+"lat": 32.57,
+"lng": 34.95,
+"core": false,
+"emblem": "assets/emblems/zichron.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Zihron_Yakov.svg"
+},
+{
+"id": "tivon",
+"name": "קריית טבעון",
+"aliases": [
+"טבעון",
+"קרית טבעון"
+],
+"type": "local_council",
+"district": "חיפה",
+"lat": 32.7167,
+"lng": 35.125,
+"core": false,
+"emblem": null
+},
+{
+"id": "pardes-hanna",
+"name": "פרדס חנה-כרכור",
+"aliases": [
+"פרדס חנה",
+"כרכור"
+],
+"type": "local_council",
+"district": "חיפה",
+"lat": 32.475,
+"lng": 34.97,
+"core": false,
+"emblem": null
+},
+{
+"id": "rosh-pina",
+"name": "ראש פינה",
+"aliases": [],
+"type": "local_council",
+"district": "צפון",
+"lat": 32.969,
+"lng": 35.542,
+"core": false,
+"emblem": null
+},
+{
+"id": "shlomi",
+"name": "שלומי",
+"aliases": [],
+"type": "local_council",
+"district": "צפון",
+"lat": 33.075,
+"lng": 35.145,
+"core": false,
+"emblem": null
+},
+{
+"id": "kfar-vradim",
+"name": "כפר ורדים",
+"aliases": [],
+"type": "local_council",
+"district": "צפון",
+"lat": 32.989,
+"lng": 35.267,
+"core": false,
+"emblem": null
+},
+{
+"id": "kfar-yona",
+"name": "כפר יונה",
+"aliases": [],
+"type": "local_council",
+"district": "מרכז",
+"lat": 32.317,
+"lng": 34.935,
+"core": false,
+"emblem": null
+},
+{
+"id": "even-yehuda",
+"name": "אבן יהודה",
+"aliases": [],
+"type": "local_council",
+"district": "מרכז",
+"lat": 32.265,
+"lng": 34.889,
+"core": false,
+"emblem": null
+},
+{
+"id": "tel-mond",
+"name": "תל מונד",
+"aliases": [],
+"type": "local_council",
+"district": "מרכז",
+"lat": 32.25,
+"lng": 34.9167,
+"core": false,
+"emblem": null
+},
+{
+"id": "shoham",
+"name": "שוהם",
+"aliases": [],
+"type": "local_council",
+"district": "מרכז",
+"lat": 31.9986,
+"lng": 34.9456,
+"core": false,
+"emblem": "assets/emblems/shoham.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Shoham.svg"
+},
+{
+"id": "kiryat-ekron",
+"name": "קריית עקרון",
+"aliases": [
+"קרית עקרון"
+],
+"type": "local_council",
+"district": "מרכז",
+"lat": 31.857,
+"lng": 34.8167,
+"core": false,
+"emblem": "assets/emblems/kiryat-ekron.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Kiryat_Ekron_COA.png"
+},
+{
+"id": "mazkeret-batya",
+"name": "מזכרת בתיה",
+"aliases": [],
+"type": "local_council",
+"district": "מרכז",
+"lat": 31.85,
+"lng": 34.845,
+"core": false,
+"emblem": null
+},
+{
+"id": "gan-yavne",
+"name": "גן יבנה",
+"aliases": [],
+"type": "local_council",
+"district": "מרכז",
+"lat": 31.787,
+"lng": 34.707,
+"core": false,
+"emblem": null
+},
+{
+"id": "beit-el",
+"name": "בית אל",
+"aliases": [],
+"type": "local_council",
+"district": "יו\"ש",
+"lat": 31.9333,
+"lng": 35.2167,
+"core": false,
+"emblem": null
+},
+{
+"id": "alfei-menashe",
+"name": "אלפי מנשה",
+"aliases": [],
+"type": "local_council",
+"district": "יו\"ש",
+"lat": 32.1667,
+"lng": 35.0167,
+"core": false,
+"emblem": null
+},
+{
+"id": "karnei-shomron",
+"name": "קרני שומרון",
+"aliases": [],
+"type": "local_council",
+"district": "יו\"ש",
+"lat": 32.175,
+"lng": 35.097,
+"core": false,
+"emblem": null
+},
+{
+"id": "kedumim",
+"name": "קדומים",
+"aliases": [],
+"type": "local_council",
+"district": "יו\"ש",
+"lat": 32.215,
+"lng": 35.155,
+"core": false,
+"emblem": null
+},
+{
+"id": "oranit",
+"name": "אורנית",
+"aliases": [],
+"type": "local_council",
+"district": "יו\"ש",
+"lat": 32.1333,
+"lng": 34.9983,
+"core": false,
+"emblem": null
+},
+{
+"id": "immanuel",
+"name": "עמנואל",
+"aliases": [],
+"type": "local_council",
+"district": "יו\"ש",
+"lat": 32.163,
+"lng": 35.133,
+"core": false,
+"emblem": null
+},
+{
+"id": "elkana",
+"name": "אלקנה",
+"aliases": [],
+"type": "local_council",
+"district": "יו\"ש",
+"lat": 32.11,
+"lng": 35.03,
+"core": false,
+"emblem": null
+},
+{
+"id": "kafr-kanna",
+"name": "כפר כנא",
+"aliases": [],
+"type": "local_council",
+"district": "צפון",
+"lat": 32.7467,
+"lng": 35.34,
+"core": false,
+"emblem": null
+},
+{
+"id": "majd-al-krum",
+"name": "מג'ד אל-כרום",
+"aliases": [
+"מגדל כרום",
+"מג'ד אל כרום"
+],
+"type": "local_council",
+"district": "צפון",
+"lat": 32.9167,
+"lng": 35.25,
+"core": false,
+"emblem": null
+},
+{
+"id": "daliyat-carmel",
+"name": "דלית אל-כרמל",
+"aliases": [
+"דאליה",
+"דלית אל כרמל"
+],
+"type": "local_council",
+"district": "חיפה",
+"lat": 32.6917,
+"lng": 35.0533,
+"core": false,
+"emblem": null
+},
+{
+"id": "tel-sheva",
+"name": "תל שבע",
+"aliases": [],
+"type": "local_council",
+"district": "דרום",
+"lat": 31.25,
+"lng": 34.8667,
+"core": false,
+"emblem": null
+},
+{
+"id": "lakiya",
+"name": "לקיה",
+"aliases": [],
+"type": "local_council",
+"district": "דרום",
+"lat": 31.3167,
+"lng": 34.8667,
+"core": false,
+"emblem": null
+},
+{
+"id": "hura",
+"name": "חורה",
+"aliases": [],
+"type": "local_council",
+"district": "דרום",
+"lat": 31.3,
+"lng": 34.9333,
+"core": false,
+"emblem": null
+},
+{
+"id": "arara-negev",
+"name": "ערערה בנגב",
+"aliases": [
+"ערערה"
+],
+"type": "local_council",
+"district": "דרום",
+"lat": 31.15,
+"lng": 35.1833,
+"core": false,
+"emblem": null
+},
+{
+"id": "kuseife",
+"name": "כסייפה",
+"aliases": [
+"כסיפה"
+],
+"type": "local_council",
+"district": "דרום",
+"lat": 31.2667,
+"lng": 35.1167,
+"core": false,
+"emblem": null
+},
+{
+"id": "segev-shalom",
+"name": "שגב שלום",
+"aliases": [],
+"type": "local_council",
+"district": "דרום",
+"lat": 31.15,
+"lng": 34.7833,
+"core": false,
+"emblem": null
+},
+{
+"id": "jisr-az-zarqa",
+"name": "ג'סר א-זרקא",
+"aliases": [
+"ג'סר א זרקא"
+],
+"type": "local_council",
+"district": "חיפה",
+"lat": 32.5333,
+"lng": 34.9,
+"core": false,
+"emblem": null
+},
+{
+"id": "turan",
+"name": "טורעאן",
+"aliases": [],
+"type": "local_council",
+"district": "צפון",
+"lat": 32.7833,
+"lng": 35.3667,
+"core": false,
+"emblem": null
+},
+{
+"id": "abu-ghosh",
+"name": "אבו גוש",
+"aliases": [],
+"type": "local_council",
+"district": "ירושלים",
+"lat": 31.8083,
+"lng": 35.1083,
+"core": false,
+"emblem": null
+},
+{
+"id": "mateh-binyamin",
+"name": "מטה בנימין",
+"aliases": [
+"מועצה אזורית מטה בנימין"
+],
+"type": "regional_council",
+"district": "יו\"ש",
+"lat": 31.97,
+"lng": 35.3,
+"core": false,
+"emblem": null
+},
+{
+"id": "shomron",
+"name": "שומרון",
+"aliases": [
+"מועצה אזורית שומרון"
+],
+"type": "regional_council",
+"district": "יו\"ש",
+"lat": 32.2,
+"lng": 35.24,
+"core": false,
+"emblem": null
+},
+{
+"id": "gush-etzion",
+"name": "גוש עציון",
+"aliases": [
+"מועצה אזורית גוש עציון"
+],
+"type": "regional_council",
+"district": "יו\"ש",
+"lat": 31.63,
+"lng": 35.1,
+"core": false,
+"emblem": null
+},
+{
+"id": "har-hevron",
+"name": "הר חברון",
+"aliases": [
+"מועצה אזורית הר חברון"
+],
+"type": "regional_council",
+"district": "יו\"ש",
+"lat": 31.44,
+"lng": 35.08,
+"core": false,
+"emblem": null
+},
+{
+"id": "megilot",
+"name": "מגילות ים המלח",
+"aliases": [
+"מגילות"
+],
+"type": "regional_council",
+"district": "יו\"ש",
+"lat": 31.7,
+"lng": 35.45,
+"core": false,
+"emblem": null
+},
+{
+"id": "bik-hayarden",
+"name": "בקעת הירדן",
+"aliases": [
+"מועצה אזורית בקעת הירדן"
+],
+"type": "regional_council",
+"district": "יו\"ש",
+"lat": 32.1,
+"lng": 35.45,
+"core": false,
+"emblem": null
+},
+{
+"id": "emek-hayarden",
+"name": "עמק הירדן",
+"aliases": [],
+"type": "regional_council",
+"district": "צפון",
+"lat": 32.65,
+"lng": 35.55,
+"core": false,
+"emblem": null
+},
+{
+"id": "emek-yizreel",
+"name": "עמק יזרעאל",
+"aliases": [
+"יזרעאל"
+],
+"type": "regional_council",
+"district": "צפון",
+"lat": 32.6,
+"lng": 35.22,
+"core": false,
+"emblem": null
+},
+{
+"id": "gilboa",
+"name": "גלבוע",
+"aliases": [
+"הגלבוע"
+],
+"type": "regional_council",
+"district": "צפון",
+"lat": 32.51,
+"lng": 35.37,
+"core": false,
+"emblem": null
+},
+{
+"id": "megiddo",
+"name": "מגידו",
+"aliases": [],
+"type": "regional_council",
+"district": "צפון",
+"lat": 32.57,
+"lng": 35.12,
+"core": false,
+"emblem": "assets/emblems/megiddo.png",
+"emblemLicense": "CC BY-SA 4.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Migdal_Haemek.svg"
+},
+{
+"id": "menashe",
+"name": "מנשה",
+"aliases": [],
+"type": "regional_council",
+"district": "חיפה",
+"lat": 32.44,
+"lng": 35.1,
+"core": false,
+"emblem": null
+},
+{
+"id": "hof-hacarmel",
+"name": "חוף הכרמל",
+"aliases": [],
+"type": "regional_council",
+"district": "חיפה",
+"lat": 32.66,
+"lng": 34.95,
+"core": false,
+"emblem": null
+},
+{
+"id": "zevulun",
+"name": "זבולון",
+"aliases": [],
+"type": "regional_council",
+"district": "חיפה",
+"lat": 32.78,
+"lng": 35.11,
+"core": false,
+"emblem": null
+},
+{
+"id": "mateh-asher",
+"name": "מטה אשר",
+"aliases": [],
+"type": "regional_council",
+"district": "צפון",
+"lat": 32.97,
+"lng": 35.15,
+"core": false,
+"emblem": null
+},
+{
+"id": "misgav",
+"name": "משגב",
+"aliases": [],
+"type": "regional_council",
+"district": "צפון",
+"lat": 32.85,
+"lng": 35.25,
+"core": false,
+"emblem": "assets/emblems/misgav.png",
+"emblemLicense": "",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Migav_logo_en.jpg"
+},
+{
+"id": "mevoot-hermon",
+"name": "מבואות החרמון",
+"aliases": [],
+"type": "regional_council",
+"district": "גולן",
+"lat": 33.2,
+"lng": 35.7,
+"core": false,
+"emblem": null
+},
+{
+"id": "upper-galilee",
+"name": "גליל עליון",
+"aliases": [
+"הגליל העליון"
+],
+"type": "regional_council",
+"district": "צפון",
+"lat": 33.05,
+"lng": 35.58,
+"core": false,
+"emblem": null
+},
+{
+"id": "merom-hagalil",
+"name": "מרום הגליל",
+"aliases": [],
+"type": "regional_council",
+"district": "צפון",
+"lat": 32.98,
+"lng": 35.4,
+"core": false,
+"emblem": null
+},
+{
+"id": "golan",
+"name": "גולן",
+"aliases": [
+"רמת הגולן",
+"מועצה אזורית גולן"
+],
+"type": "regional_council",
+"district": "גולן",
+"lat": 33.05,
+"lng": 35.75,
+"core": false,
+"emblem": null
+},
+{
+"id": "lower-galilee",
+"name": "גליל תחתון",
+"aliases": [
+"הגליל התחתון"
+],
+"type": "regional_council",
+"district": "צפון",
+"lat": 32.73,
+"lng": 35.44,
+"core": false,
+"emblem": null
+},
+{
+"id": "maale-yosef",
+"name": "מעלה יוסף",
+"aliases": [],
+"type": "regional_council",
+"district": "צפון",
+"lat": 33.05,
+"lng": 35.3,
+"core": false,
+"emblem": null
+},
+{
+"id": "beit-shean-valley",
+"name": "בקעת בית שאן",
+"aliases": [],
+"type": "regional_council",
+"district": "צפון",
+"lat": 32.44,
+"lng": 35.46,
+"core": false,
+"emblem": "assets/emblems/beit-shean-valley.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Bet_Shean_COA.png"
+},
+{
+"id": "emek-hefer",
+"name": "עמק חפר",
+"aliases": [],
+"type": "regional_council",
+"district": "מרכז",
+"lat": 32.35,
+"lng": 34.99,
+"core": false,
+"emblem": null
+},
+{
+"id": "hof-hasharon",
+"name": "חוף השרון",
+"aliases": [],
+"type": "regional_council",
+"district": "מרכז",
+"lat": 32.38,
+"lng": 34.87,
+"core": false,
+"emblem": null
+},
+{
+"id": "drom-hasharon",
+"name": "דרום השרון",
+"aliases": [],
+"type": "regional_council",
+"district": "מרכז",
+"lat": 32.23,
+"lng": 34.94,
+"core": false,
+"emblem": null
+},
+{
+"id": "gezer",
+"name": "גזר",
+"aliases": [],
+"type": "regional_council",
+"district": "מרכז",
+"lat": 31.9,
+"lng": 34.93,
+"core": false,
+"emblem": null
+},
+{
+"id": "brenner",
+"name": "ברנר",
+"aliases": [],
+"type": "regional_council",
+"district": "מרכז",
+"lat": 31.82,
+"lng": 34.73,
+"core": false,
+"emblem": null
+},
+{
+"id": "yoav",
+"name": "יואב",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 31.65,
+"lng": 34.8,
+"core": false,
+"emblem": null
+},
+{
+"id": "lachish",
+"name": "לכיש",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 31.6,
+"lng": 34.95,
+"core": false,
+"emblem": null
+},
+{
+"id": "shafir",
+"name": "שפיר",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 31.68,
+"lng": 34.68,
+"core": false,
+"emblem": null
+},
+{
+"id": "hof-ashkelon",
+"name": "חוף אשקלון",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 31.72,
+"lng": 34.6,
+"core": false,
+"emblem": "assets/emblems/hof-ashkelon.png",
+"emblemLicense": "CC BY-SA 3.0",
+"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ashqelon.svg"
+},
+{
+"id": "mateh-yehuda",
+"name": "מטה יהודה",
+"aliases": [],
+"type": "regional_council",
+"district": "ירושלים",
+"lat": 31.73,
+"lng": 35.05,
+"core": false,
+"emblem": null
+},
+{
+"id": "shaar-hanegev",
+"name": "שער הנגב",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 31.48,
+"lng": 34.55,
+"core": false,
+"emblem": null
+},
+{
+"id": "sdot-negev",
+"name": "שדות נגב",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 31.39,
+"lng": 34.64,
+"core": false,
+"emblem": null
+},
+{
+"id": "eshkol",
+"name": "אשכול",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 31.28,
+"lng": 34.43,
+"core": false,
+"emblem": null
+},
+{
+"id": "merhavim",
+"name": "מרחבים",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 31.33,
+"lng": 34.68,
+"core": false,
+"emblem": null
+},
+{
+"id": "bnei-shimon",
+"name": "בני שמעון",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 31.37,
+"lng": 34.82,
+"core": false,
+"emblem": null
+},
+{
+"id": "tamar",
+"name": "תמר",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 31.1,
+"lng": 35.35,
+"core": false,
+"emblem": null
+},
+{
+"id": "ramat-negev",
+"name": "רמת נגב",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 30.88,
+"lng": 34.75,
+"core": false,
+"emblem": null
+},
+{
+"id": "arava-tichona",
+"name": "ערבה תיכונה",
+"aliases": [
+"הערבה התיכונה"
+],
+"type": "regional_council",
+"district": "דרום",
+"lat": 30.6,
+"lng": 35.15,
+"core": false,
+"emblem": null
+},
+{
+"id": "hevel-eilot",
+"name": "חבל אילות",
+"aliases": [],
+"type": "regional_council",
+"district": "דרום",
+"lat": 29.95,
+"lng": 35.0,
+"core": false,
+"emblem": null
+}
+]
