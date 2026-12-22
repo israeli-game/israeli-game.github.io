@@ -1,5 +1,6 @@
 // תיבת חיפוש חכמה בעברית: מתעלמת מניקוד, גרשיים, מקפים, כתיב חסר/מלא, קריית/קרית, ת"א/ב"ש וכו'.
 import { h } from './ui.js';
+import { TYPE_LABEL } from './entities.js';
 
 export function norm(s) {
   return (s || '').toLowerCase()
@@ -34,7 +35,7 @@ export function suggest(q, pool, limit = 6) {
 }
 
 // רכיב: שורת חיפוש + רשימת הצעות. getPool() מחזיר את הישויות הזמינות כרגע.
-export function createSearchBox({ getPool, onPick, placeholder = 'הקלידו שם עיר או מועצה…', disabled = () => false }) {
+export function createSearchBox({ getPool, onPick, placeholder = 'הקלידו שם יישוב…', disabled = () => false }) {
   const input = h('input', { type: 'text', class: 'search-input', placeholder, autocomplete: 'off', autocapitalize: 'off',
     spellcheck: 'false', enterkeyhint: 'go', 'aria-label': placeholder });
   const list = h('ul', { class: 'suggest', role: 'listbox' });
@@ -44,7 +45,7 @@ export function createSearchBox({ getPool, onPick, placeholder = 'הקלידו �
 
   const render = () => {
     list.replaceChildren(...items.map((e, i) => h('li', { role: 'option', class: i === sel ? 'sel' : '',
-      onpointerdown: ev => { ev.preventDefault(); pick(e); } }, e.name, h('small', {}, e.type === 'city' ? 'עיר' : e.type === 'local_council' ? 'מועצה מקומית' : 'מועצה אזורית'))));
+      onpointerdown: ev => { ev.preventDefault(); pick(e); } }, e.name, h('small', {}, TYPE_LABEL[e.type] || 'יישוב'))));
     list.classList.toggle('open', items.length > 0);
   };
   const pick = e => { input.value = ''; items = []; sel = -1; render(); onPick(e); };

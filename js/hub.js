@@ -3,6 +3,7 @@ import { h, svgEl } from './core/ui.js';
 import * as store from './core/storage.js';
 import { msUntilMidnight, fmtCountdown } from './core/daily.js';
 import { GAMES } from './games/registry.js';
+import { MODES } from './core/entities.js';
 import { openHelp, openStats, openSettings } from './dialogs.js';
 
 const I = {
@@ -29,12 +30,12 @@ export function mountHub(root) {
   const status = h('div', { class: 'status' });
   const modeHint = h('p', { class: 'hint' });
   const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'מצב משחק' },
-    ...[['cities', 'ערים בלבד'], ['extended', 'ערים + מועצות']].map(([m, t]) =>
+    ...MODES.map(([m, t]) =>
       h('button', { type: 'button', 'data-m': m, onclick: () => { mode = m; store.setMode(m); render(); } }, t)));
 
   function render() {
     seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
-    modeHint.textContent = mode === 'cities' ? 'כ-80 ערים ברחבי הארץ' : 'ערים, מועצות מקומיות ומועצות אזוריות – לחובבי ידיעת הארץ';
+    modeHint.textContent = { cities: 'כ-80 ערים ברחבי הארץ', extended: 'ערים, מועצות מקומיות ומועצות אזוריות – לחובבי ידיעת הארץ', all: 'כל יישוב בארץ: ערים, מועצות, קיבוצים, מושבים ויישובים קהילתיים – למומחים בלבד' }[mode];
     const { done, games } = store.dayProgress(mode);
     grid.replaceChildren(...GAMES.map(g => {
       const st = games[g.id];

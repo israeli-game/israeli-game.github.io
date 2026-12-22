@@ -86,7 +86,7 @@ export async function mount(root, ctx) {
   };
   function end(win) {
     st.done = true; const score = Math.max(10, 100 - 12 * (st.guesses.length - 1)); // ללא הגבלה: 100 בניחוש ראשון, יורד עד מינימום 10
-    ctx.finish({ win, score, summary: `${st.guesses.length} ניחושים` });
+    ctx.finish({ win, score, summary: st.guesses.length === 1 ? 'ניחוש אחד' : `${st.guesses.length} ניחושים` });
     show(win);
   }
   function show(win) {
@@ -94,11 +94,13 @@ export async function mount(root, ctx) {
     const lic = target.emblemLicense ? ` · ${target.emblemLicense}` : '';
     resultBox.hidden = false;
     resultBox.replaceChildren(h('h3', {}, win ? '🎉 נכון!' : 'התשובה הנכונה'), h('div', { class: 'big' }, target.name),
+      h('p', {}, `פתרתם אחרי ${st.guesses.length} ${st.guesses.length === 1 ? 'ניחוש' : 'ניחושים'}`),
       h('p', { style: 'font-size:.8rem;color:#6898C6' }, target.emblemSource ? h('a', { href: target.emblemSource, target: '_blank', rel: 'noopener' }, 'מקור הסמל' + lic) : ''),
       shareButtons(shareText),
       h('div', { class: 'share-row' }, h('button', { class: 'btn', onclick: ctx.again }, ctx.practice ? 'משחק אימון נוסף' : 'אימון חופשי'), ctx.practice ? h('button', { class: 'btn', onclick: ctx.goDaily }, 'לאתגר היומי') : null));
   }
   renderBoard(); renderRows();
-  if (st.done) show(st.guesses.includes(st.target)); else setTimeout(() => search.focus(), 100);
+  if (st.done) { ctx.save({ summary: st.guesses.length === 1 ? 'ניחוש אחד' : `${st.guesses.length} ניחושים` }); show(st.guesses.includes(st.target)); } // מעדכן גם משחקים ישנים ששמרו "8/8"
+   else setTimeout(() => search.focus(), 100);
   return () => {};
 }

@@ -35,3 +35,7 @@ python3 tools/build_entities.py     # אחרי עריכת רשימת הרשוי�
 python3 tools/fetch_emblems.py      # סמלים מ-Wikidata/Commons
 python3 tools/fetch_photos.py       # צילומים (ברירת מחדל: Public Domain / CC0 בלבד)
 ```
+
+## סטטיסטיקות מול שחקנים אחרים (Firebase)
+`js/core/firebase.js` (חיבור, טעינה מ-CDN, כשל שקט) · `js/core/cloudstats.js` (שליחה + כרטיס התפלגות במסך הסיום) · `firestore.rules` (חוקי אבטחה – מדביקים ב-Firebase Console › Firestore › Rules › Publish).
+מבנה: `summaries/{תאריך}_{משחק}_{מצב}` = `{n, b0..b9}` (מסמך אחד לקריאה), ו-`results/{…}_{uid}` = תוצאה אחת לשחקן (מונע כפילות).

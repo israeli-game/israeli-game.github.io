@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- מתג מצב ---------- */
 .mode-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0 14px}
 .seg{display:inline-flex;background:#fff;border:1.5px solid var(--sky);border-radius:999px;padding:3px}
-.seg button{border:0;background:none;padding:9px 22px;border-radius:999px;font-weight:700;color:var(--steel);font-size:.95rem}
+.seg button{border:0;background:none;padding:9px 14px;border-radius:999px;font-weight:700;color:var(--steel);font-size:.95rem}
 .seg button[aria-pressed=true]{background:var(--ocean);color:#fff}
 .hint{color:var(--steel);font-size:.85rem;margin:0}
 
@@ -193,3 +193,14 @@ table.st td:first-child,table.st th:first-child{text-align:start}
 /* === סמל הרשות (game-emblem session): אריחים בכחול כהה יותר === */
 .emblem-tiles .tile,.emblem-board .namebar{background:var(--ocean)}
 .emblem-tiles .tile{border-color:rgba(245,249,255,.35)}
+
+/* ---------- התפלגות שחקנים (מסך סיום) ---------- */
+.cloud-card{text-align:center;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.cloud-card .pct{font-size:1.05rem;color:var(--ocean)}
+.cloud-card .hint{margin:0}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;padding:4px 2px 0;border-bottom:1.5px solid var(--sky)}
+.bar-col{flex:1;height:100%;display:flex;align-items:flex-end}
+.bar{width:100%;background:var(--sky);border-radius:5px 5px 0 0;transition:height .5s}
+.bar.me{background:var(--ocean)}
+.bar-axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ocean)}
+.gg-result .cloud-card{background:#fff;color:var(--steel);border-radius:14px;padding:12px}

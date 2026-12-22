@@ -1,0 +1,1433 @@
+{
+  "head" : {
+    "vars" : [ "i", "he", "c" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q303102"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.72333333 31.75184444)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אל-בטאני א-שרקי"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q319242"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.8923 32.5011)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "קיסריה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2911762"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.0361 32.4306)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ג'ת"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2914984"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.163333333 32.979444444)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "עמקה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2915392"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.311162616 32.054201676)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "שבות רחל"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2915523"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.779722222 33.201388888)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "בוקעאתא"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2915596"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.182 31.75236111)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "מלחה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2915678"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.27527778 33.07555556)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "איקרית"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2915766"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.375675 32.776936111)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "טורעאן"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2915770"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.1825 32.758333333)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "כעביה-טבאש-חג'אג'רה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2916570"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.22179444 32.99428889)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "קלעת ג'דין"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2917207"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.343488888 32.621138888)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "דחי"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2917274"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.73083333 33.23694444)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "עין קנייא"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2918328"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.148611111 31.824444444)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "בית סוריכ"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2640151"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.183333333 32.933333333)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ירכא"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2655013"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.75563761 33.23207187)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "מסעדה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2776942"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.976389 31.725)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "בית ג'מאל"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2777426"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.294722222 32.513888888)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "מוקייבלה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2777800"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.499338888 32.939463888)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "עכברה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2777868"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.256944444 32.921388888)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "מג׳ד אל־כרום"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2839248"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.171797222 32.7295)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אלוני אבא"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2859313"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.0773 32.505238)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "עארה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2859313"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.078122222 32.505691666)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "עארה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2892972"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.23949444 32.69558889)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "מעלול"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1527236"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.444722222 33.025833333)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ג׳ש (גוש חלב)"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1670976"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.023605253 31.833491304)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "לטרון"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1740380"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.116575 32.701804)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "כפר תקווה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2091217"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.492258333 32.828277777)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ואדי אל-חמאם"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2473572"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.076213888 31.299416666)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "דריג'את"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2572624"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.172777777 32.9575)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אבו סנאן"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2623238"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.695938888 30.977241666)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ביר הדאג׳"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2899953"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.43808056 32.98208611)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "מירון הקדומה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2904390"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.41404444 33.04348056)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "כפר בירעם"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2905784"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.812833333 32.158472222)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אג'ליל"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2906161"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.82809722 31.92566667)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "חוות שפון"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2907154"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.55609444 33.11282778)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "נבי יושע"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908710"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.58756944 32.70486389)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "צמח"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1132798"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.279166666 32.753055555)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ציפורי"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1132798"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.283791 32.75411)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ציפורי"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1133272"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.7 33.283333333)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "חוות שבעא"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1186956"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.420222222 32.687138888)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "כפר תבור"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1444388"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.51663056 32.82434722)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "מג'דל"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1022487"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.161996 31.766728)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "עין כרם"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1026813"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.548975 32.873658333)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "עין שבע"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1048597"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.144166666 31.796944444)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "הקסטל"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1107567"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.956481472 32.038083333)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "קולה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q579940"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.000238888 32.692288888)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "עין חוד"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q655065"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.372819444 32.916861111)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ראס אל-עין (הגליל)"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q659971"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.354847222 33.040408333)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "מתת"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q757398"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.938333333 32.687222222)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "עתלית"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q786554"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.975 31.7083)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "תל ירמות"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q786554"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.98 31.71)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "תל ירמות"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q861128"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.5406 32.5972)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ח'ירבת א-זאויה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939277"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.250641666 32.901958333)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "צורית"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6346204"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.93729722 32.18097778)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "כפר סאבא"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6373357"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.563775 32.91137222)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "כורזים"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6401737"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.94748611 32.53481944)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "חרבת א-שונה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6462352"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.52341667 32.77859167)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "חירבת נאצר אל-דין"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6585318"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.913 32.1143)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "כפר הבפטיסטים"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6608248"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.79516667 31.91766667)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "כפר אהרון"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5663882"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.55764722 33.09089722)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "הראווי"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5663882"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.56305556 33.09111111)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "הראווי"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6041413"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.81972222 32.94444444)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אום א-דנניר"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4702940"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.61130833 31.467025)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אל-מוחרקה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4703277"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.04722222 31.71388889)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "חורבת תנור ועין תנור"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4863081"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.69963056 31.77739722)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ברקה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4875044"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.86154167 32.2925)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "בירכת חנון"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4875044"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.863138888 32.293777777)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "בירכת חנון"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4919326"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.92071944 32.15739722)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ביאר עדס"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5243299"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.958611111 31.774166666)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "דיר ראפאת"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5557756"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.5094 32.8535)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ע'ויר אבו שושה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7184051"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.920277777 31.199166666)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אלזרנוג–אבו קוידר"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4118769"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.95833333 32.62861111)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אלסואמיר"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4166540"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.748 31.7656)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "יאצור"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4542411"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.4434 32.7212)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "המרכז למורשת הצ'רקסית"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4702312"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.94061111 32.50954167)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "בורג׳ בנימינה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4702312"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.9675 32.5213889)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "בורג׳ בנימינה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4702469"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.80670278 32.18816667)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אל-חרם"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4702652"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.15088056 33.01547778)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "כאברי"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4702796"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.96436111 32.64545833)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "חירבת אל-מנארה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14498495"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.712638888 32.865)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "דיר עזיז"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16122068"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.99675 31.315666666)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אום אל-חיראן"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16207439"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.9137 31.1434)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אבו תלול"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7188448"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.87111111 33.04305556)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "בריקה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7221699"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.1559 32.7718)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ראס עלי"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7492907"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.204735 31.785217)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "שייח' באדר"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7673585"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.8772 32.1934)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "ח'רבת עזון"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7881613"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.5225 32.4656)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אום עג'רה"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7881627"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.969444444 31.638333333)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "חורבת בורגין"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11978271"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.01454 31.35299)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "חורבת יתיר"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11978271"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.01611111 31.3525)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "חורבת יתיר"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19624088"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.8669 31.9437)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "דהמש"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30527304"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.6915 33.183305555)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "סיר א-דיב"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108053782"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.902721643 31.296041107)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "אעצם (שבט)"
+      }
+    }, {
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124301564"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(34.862194674 32.321917367)"
+      },
+      "he" : {
+        "xml:lang" : "he",
+        "type" : "literal",
+        "value" : "רמת טיומקין"
+      }
+    } ]
+  }
+}

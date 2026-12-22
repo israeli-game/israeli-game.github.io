@@ -1,0 +1,80 @@
+// "איפה היית ביחס לשאר השחקנים": שליחת התוצאה היומית (פעם אחת) + כרטיס התפלגות במסך הסיום.
+// נכנס למסך הסיום של כל משחק מבחוץ (main.js) – בלי לגעת בקבצי המשחקים.
+import { h } from './ui.js';
+import { israelDate } from './daily.js';
+import * as store from './storage.js';
+import { submitResult, fetchSummary, bucketOf, keyOf, BUCKETS } from './firebase.js';
+
+const MIN_PLAYERS = 5;
+const MODE_NAME = { cities: 'ערים', extended: 'ערים + מועצות', all: 'הכל' };
+
+// אחוז השחקנים האחרים שהתוצאה שלי טובה מהם (שוויון נחשב חצי)
+export function percentile(hist, mine) {
+  const n = hist.reduce((a, b) => a + b, 0), others = n - 1;
+  if (others <= 0) return 0;
+  const below = hist.slice(0, mine).reduce((a, b) => a + b, 0), same = hist[mine] - 1;
+  return Math.round(100 * (below + same / 2) / others);
+}
+
+export function buildCard({ hist, mine, mode }) {
+  const n = hist.reduce((a, b) => a + b, 0);
+  if (n < MIN_PLAYERS) return h('div', { class: 'panel cloud-card' }, h('b', {}, 'אתם בין הראשונים היום 🌅'),
+    h('p', { class: 'hint' }, `עד כה ${n === 1 ? 'שחקן אחד' : n + ' שחקנים'} במצב "${MODE_NAME[mode]}". כשיצטרפו עוד שחקנים תראו כאן איפה אתם ביחס אליהם.`));
+  const pct = percentile(hist, mine), max = Math.max(...hist);
+  const bars = hist.map((c, i) => h('div', { class: 'bar-col', title: `${c} שחקנים` },
+    h('div', { class: `bar${i === mine ? ' me' : ''}`, style: `height:${Math.max(4, Math.round(100 * c / max))}%` })));
+  return h('div', { class: 'panel cloud-card' },
+    h('b', { class: 'pct' }, pct >= 50 ? `הצלחתם יותר מ-${pct}% מהשחקנים היום 🎉` : `הצלחתם יותר מ-${pct}% מהשחקנים היום`),
+    h('div', { class: 'bars', role: 'img', 'aria-label': 'התפלגות הציונים של השחקנים' }, bars),
+    h('div', { class: 'bar-axis' }, h('span', {}, 'ציון נמוך'), h('span', {}, 'ציון גבוה')),
+    h('p', { class: 'hint' }, `${n} שחקנים השלימו את האתגר היום (מצב "${MODE_NAME[mode]}"). העמודה הכהה – אתם.`));
+}
+
+// איפה להכניס את הכרטיס: בתוך מסך הסיכום של "איפה אני" (שכבה מלאה), אחרת מתחת לתיבת התוצאה, אחרת בסוף המשחק
+function place(root, card) {
+  const gg = root.querySelector('.gg-result');
+  if (gg) return gg.append(card);
+  const res = [...root.querySelectorAll('.result')].find(r => !r.hidden);
+  res ? res.after(card) : root.append(card);
+}
+
+let seq = 0;
+// קוראים אחרי סיום משחק יומי (או כשחוזרים למשחק שהסתיים). מחזיר פונקציית ניקוי.
+export function showCloudStats(ctx, score) {
+  if (ctx.practice || typeof score !== 'number') return () => {};
+  const { game, mode, root } = ctx, date = israelDate(), key = keyOf(date, game, mode), mine = bucketOf(game, score);
+  const my = ++seq; let card = null, obs = null, dead = false;
+  (async () => {
+    let q = store.getQueue();
+    const queued = q.find(x => x.key === key);
+    if (!store.hasPct(key) || queued) {
+      // שולחים (פעם אחת). 'denied' = כבר נשלח קודם / החוקים עוד לא פורסמו – לא מנסים שוב ושוב
+      const r = await submitResult({ date, game, mode, score });
+      q = store.getQueue().filter(x => x.key !== key);
+      if (r === 'fail') q.push({ key, date, game, mode, score, tries: (queued?.tries || 0) + 1 });
+      store.setQueue(q.filter(x => x.tries < 5));
+      if (r === 'ok') store.setPct(key, -1);                   // סימון "נשלח"; האחוזון האמיתי יעודכן אחרי הקריאה
+    }
+    const sum = await fetchSummary({ date, game, mode });
+    if (!sum || dead || my !== seq) return;
+    if (sum.n === 0 || sum.h[mine] === 0) { sum.h[mine]++; sum.n++; }  // התוצאה שלי עוד לא נספרה (שליחה נכשלה) – מציגים כאילו כן
+    const pct = percentile(sum.h, mine);
+    if (sum.n >= MIN_PLAYERS) store.setPct(key, pct);
+    card = buildCard({ hist: sum.h, mine, mode });
+    place(root, card);
+    // המשחק יכול לצייר מחדש את מסך הסיום אחרי שהכרטיס נכנס – מוודאים שהוא נשאר
+    let raf = 0;
+    obs = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (!dead && !card.isConnected) place(root, card); }); });
+    obs.observe(root, { childList: true, subtree: true });
+  })().catch(() => {});
+  return () => { dead = true; obs?.disconnect(); card?.remove(); };
+}
+
+// בכניסה לאתר: שולח תוצאות שהמתינו בתור (למשל כי לא הייתה רשת)
+export async function flushQueue() {
+  for (const x of store.getQueue()) {
+    const r = await submitResult(x);
+    if (r !== 'fail') store.setQueue(store.getQueue().filter(y => y.key !== x.key));
+    else break;
+  }
+}

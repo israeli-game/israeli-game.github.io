@@ -29,7 +29,7 @@ const loadOverlay = () => overlayP ||= fetch('data/map-overlay.json').then(r => 
 const toLines = (L, arr) => arr.map(f => { const r = []; for (let i = 0; i < f.length; i += 2) r.push(toLL(f[i], f[i + 1])); return r; });
 function topoMap(L, el, cities, opts = {}) {
   const full = [[-IMG.H, 0], [0, IMG.W]];
-  const map = L.map(el, { crs: L.CRS.Simple, minZoom: -3.5, maxZoom: 1, zoomSnap: .25, zoomDelta: 2, wheelPxPerZoomLevel: 40, scrollWheelZoom: true, doubleClickZoom: true, maxBounds: [[-IMG.H * 1.05, -IMG.W * .05], [IMG.H * .05, IMG.W * 1.05]], maxBoundsViscosity: 1, attributionControl: true, ...opts });
+  const map = L.map(el, { crs: L.CRS.Simple, minZoom: -3.5, maxZoom: 2.5, zoomSnap: .25, zoomDelta: 3, wheelPxPerZoomLevel: 12, wheelDebounceTime: 20, scrollWheelZoom: true, doubleClickZoom: true, maxBounds: [[-IMG.H * 1.05, -IMG.W * .05], [IMG.H * .05, IMG.W * 1.05]], maxBoundsViscosity: 1, attributionControl: true, ...opts });
   map.attributionControl.setPrefix(false);
   map.attributionControl.addAttribution('מפה: <a href="https://commons.wikimedia.org/wiki/File:Israel_relief_location_map-blank.jpg" target="_blank" rel="noopener">Eric Gaba</a> · CC BY-SA 3.0 · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors');
   L.imageOverlay(IMG.url, full).addTo(map);

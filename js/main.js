@@ -6,10 +6,12 @@ import { makeRng } from './core/daily.js';
 import { triggerCelebration } from './core/confetti.js';
 import { mountHub, topbar } from './hub.js';
 import { openHelp } from './dialogs.js';
+import { showCloudStats, flushQueue } from './core/cloudstats.js';
 import { GAMES } from './games/registry.js';
 
 const app = document.getElementById('app');
 let cleanup = null, world = null;
+setTimeout(() => flushQueue().catch(() => {}), 3000);   // שולח תוצאות שהמתינו (אם היו)
 
 async function route() {
   cleanup?.(); cleanup = null;
@@ -25,7 +27,7 @@ async function route() {
   app.replaceChildren(topbar({ title, back: true, onHelp: () => openHelp(game) }), root);
   window.scrollTo(0, 0);
   try {
-    world ??= await loadWorld();
+    world = await loadWorld(mode);
     const mod = await game.load();
     const ctx = {
       world, mode, practice, game, root, rng: makeRng(game.id, mode, practice),
@@ -34,11 +36,15 @@ async function route() {
       finish: ({ win, score = 0, summary }) => {
         if (!practice) { store.recordResult(game.id, mode, { win, score }); store.saveGame(game.id, mode, { done: true, win, score, summary }); }
         if (win) triggerCelebration();
+        if (!practice) stopStats = showCloudStats(ctx, score);
       },
       goPractice, goDaily: () => { location.hash = `#/${game.id}`; },
       again: () => { if (practice) route(); else goPractice(); },
     };
-    cleanup = await mod.mount(root, ctx);
+    let stopStats = () => {};
+    const gameCleanup = await mod.mount(root, ctx);
+    if (!practice && ctx.state.done) stopStats = showCloudStats(ctx, ctx.state.score);   // חזרה למשחק שכבר הסתיים היום
+    cleanup = () => { stopStats(); gameCleanup?.(); };
   } catch (err) {
     console.error(err);
     root.replaceChildren(h('div', { class: 'panel msg err' }, 'משהו השתבש בטעינת המשחק. נסו לרענן את הדף.', h('br'), String(err.message || err)));

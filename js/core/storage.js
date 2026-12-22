@@ -2,7 +2,7 @@
 // שלב 2 (Supabase): אפשר להחליף את load/save במימוש שמסנכרן לענן מבלי לגעת במשחקים.
 import { israelDate, israelYesterday } from './daily.js';
 const KEY = 'israeli.v1';
-const fresh = () => ({ settings: { mode: 'cities' }, days: {}, stats: {}, streak: { cur: 0, best: 0, last: null } });
+const fresh = () => ({ settings: { mode: 'cities' }, days: {}, stats: {}, streak: { cur: 0, best: 0, last: null }, pcts: {}, queue: [] });
 let data;
 try { data = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { data = fresh(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* מצב פרטי/מלא */ } };
@@ -34,5 +34,15 @@ export function streak() {
   const st = data.streak;
   return (st.last === israelDate() || st.last === israelYesterday()) ? st.cur : 0;
 }
-export const stats = () => ({ stats: data.stats, streak: { ...data.streak, cur: streak() } });
+// אחוזון אישי (מול שחקנים אחרים) – נשמר פעם אחת לכל יום/משחק/מצב
+// -1 = נשלח אבל עדיין אין אחוזון (מעט שחקנים); מספר אמיתי נשמר פעם אחת
+export function setPct(key, pct) { const c = data.pcts[key]; if (c === undefined || (c === -1 && pct >= 0)) { data.pcts[key] = pct; save(); } }
+export const hasPct = key => data.pcts[key] !== undefined;
+// תור שליחה לענן: תוצאות שעוד לא נשלחו (אין רשת וכו') – מנסים שוב בכניסה הבאה
+export const getQueue = () => data.queue;
+export function setQueue(q) { data.queue = q; save(); }
+export function stats() {
+  const p = Object.values(data.pcts).filter(x => x >= 0);
+  return { stats: data.stats, streak: { ...data.streak, cur: streak() }, pct: p.length ? { avg: Math.round(p.reduce((a, b) => a + b, 0) / p.length), n: p.length } : null };
+}
 export function resetAll() { data = fresh(); save(); }
