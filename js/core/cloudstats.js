@@ -57,7 +57,7 @@ let seq = 0;
 // קוראים אחרי סיום משחק יומי (או כשחוזרים למשחק שהסתיים). מחזיר פונקציית ניקוי.
 export function showCloudStats(ctx, score) {
   if (ctx.practice || typeof score !== 'number') return () => {};
-  const { game, mode, root } = ctx, date = israelDate(), key = keyOf(date, game, mode), mine = bucketOf(game, score);
+  const { mode, root } = ctx, game = ctx.game?.id ?? ctx.game, date = israelDate(), key = keyOf(date, game, mode), mine = bucketOf(game, score);
   const my = ++seq; let card = null, obs = null, dead = false;
   (async () => {
     let q = store.getQueue();
