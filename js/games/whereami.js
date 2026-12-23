@@ -116,14 +116,22 @@ export async function mount(root, ctx) {
       const r = photo.getBoundingClientRect(), px = cx - r.left, py = cy - r.top, nk = Math.min(V.fit * 6, Math.max(V.fit * .6, V.k * f)), g = nk / V.k;
       V.x = px - (px - V.x) * g; V.y = py - (py - V.y) * g; V.k = nk; clampV(); applyV();
     };
-    const pts = new Map(); let lastPinch = null;
-    photo.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; photo.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); lastPinch = null; });
+    const pts = new Map(); let lastPinch = null, sw = null;   // sw: תחילת מחוות סוויפ (אצבע אחת)
+    photo.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; photo.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); lastPinch = null; sw = pts.size === 1 ? { x: e.clientX, y: e.clientY, t: Date.now() } : null; });
     photo.addEventListener('pointermove', e => {
+      if (pts.size > 1) sw = null;
       if (!pts.has(e.pointerId)) return; const p = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
       if (pts.size === 1) { V.x += e.clientX - p[0]; V.y += e.clientY - p[1]; clampV(); applyV(); }
       else if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (lastPinch) zoomV((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / lastPinch); lastPinch = d; }
     });
-    const upV = e => { pts.delete(e.pointerId); lastPinch = null; };
+    const upV = e => {
+      const s0 = sw; sw = null; pts.delete(e.pointerId); lastPinch = null;
+      // סוויפ אופקי כשהתמונה לא מוגדלת: מעבר בין זוויות (שמאלה = הבאה, כמו חץ שמאלה)
+      if (e.type === 'pointerup' && s0 && e.pointerType !== 'mouse' && spot.photos.length > 1 && V.k <= V.fit * 1.15) {
+        const dx = e.clientX - s0.x, dy = e.clientY - s0.y;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && Date.now() - s0.t < 800) { const n = spot.photos.length; setAngle((angle + (dx < 0 ? 1 : -1) + n) % n); }
+      }
+    };
     photo.addEventListener('pointerup', upV); photo.addEventListener('pointercancel', upV);
     photo.addEventListener('wheel', e => { e.preventDefault(); zoomV(e.clientX, e.clientY, Math.exp(-e.deltaY * .0015)); }, { passive: false });
     photo.addEventListener('dblclick', e => zoomV(e.clientX, e.clientY, 1.8));
