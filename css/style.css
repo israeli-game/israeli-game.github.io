@@ -255,3 +255,9 @@ table.st td:first-child,table.st th:first-child{text-align:start}
   .game>.result[hidden]{display:none}
   .modal{width:min(100%,560px)}
 }
+
+/* איפה אני בארץ: מסך סיכום בהיר (תואם לשאר המשחקים) – whereami */
+.gg.gg-res{background:var(--frost)}
+.gg.gg-res .gg-top{background:var(--frost);color:var(--ocean);border-bottom:1px solid var(--ice);padding:12px 14px}
+.gg.gg-res .gg-top .icon-btn{color:var(--ocean)}
+.gg.gg-res .gg-result{position:relative;inset:auto;max-width:560px;width:100%;margin:0 auto}

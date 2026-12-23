@@ -40,14 +40,12 @@ export function buildCard({ hist, real, mine, mode }) {
     h('b', { class: 'pct' }, `${est ? 'בערך ' : ''}הצלחתם יותר מ-${pct}% מהשחקנים${pct >= 50 ? ' 🎉' : ''}`),
     h('div', { class: 'bars', role: 'img', 'aria-label': 'התפלגות הציונים של השחקנים' }, bars),
     h('div', { class: 'bar-axis' }, h('span', {}, '0%'), h('span', {}, '100%')),
-    h('p', { class: 'hint' }, est
-      ? `הערכה ראשונית – עד כה ${n === 1 ? 'שחקן אחד' : n + ' שחקנים'} במצב "${MODE_NAME[mode]}". ככל שיצטרפו עוד שחקנים התמונה תהיה מדויקת יותר. העמודה הצבעונית – אתם.`
-      : `${n} שחקנים השלימו את האתגר היום (מצב "${MODE_NAME[mode]}"). העמודה הצבעונית – אתם.`));
+    est ? h('p', { class: 'hint' }, 'הערכה ראשונית') : null);
 }
 
 // איפה להכניס את הכרטיס: בתוך מסך הסיכום של "איפה אני" (שכבה מלאה), אחרת בתוך תיבת התוצאה, אחרת בסוף המשחק
 function place(root, card) {
-  const gg = root.querySelector('.gg-result');
+  const gg = document.querySelector('.gg .gg-result');   // "איפה אני" מצייר שכבה מלאה ישירות ב-body, מחוץ ל-root
   if (gg) return gg.append(card);
   const res = [...root.querySelectorAll('.result')].find(r => !r.hidden);
   res ? res.append(card) : root.append(card);   // בתוך תיבת התוצאה: בנייד – גלילה אחת, במחשב – בקובייה הצדדית
@@ -79,7 +77,7 @@ export function showCloudStats(ctx, score) {
     // המשחק יכול לצייר מחדש את מסך הסיום אחרי שהכרטיס נכנס – מוודאים שהוא נשאר
     let raf = 0;
     obs = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (!dead && !card.isConnected) place(root, card); }); });
-    obs.observe(root, { childList: true, subtree: true });
+    obs.observe(document.body, { childList: true, subtree: true });
   })().catch(() => {});
   return () => { dead = true; obs?.disconnect(); card?.remove(); };
 }

@@ -210,6 +210,7 @@ export async function mount(root, ctx) {
   function finishGame(restore) {
     const tot = st.guesses.reduce((a, g) => a + g.score, 0);
     if (!restore) { st.done = true; ctx.finish({ win: tot >= ROUNDS * 2500, score: tot, summary: `${tot.toLocaleString('he')} נק׳` }); }
+    gg.classList.add('gg-res');   // מסך סיכום בהיר, באותו סגנון של שאר המשחקים
     gg.replaceChildren(h('div', { class: 'gg-top' }, h('a', { class: 'icon-btn', href: '#/', 'aria-label': 'חזרה לבית', html: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>' }), h('b', {}, 'סיכום'), h('span')),
       h('div', { class: 'gg-result', style: 'position:relative;flex:1' },
         h('div', { class: 'result' }, h('h3', {}, 'הניקוד הסופי'), h('div', { class: 'big', style: 'direction:ltr' }, `${tot.toLocaleString('he')} / ${(ROUNDS * 5000).toLocaleString('he')}`),

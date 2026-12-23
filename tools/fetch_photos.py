@@ -59,7 +59,14 @@ seeds = [dict(name=e['name'], lat=e['lat'], lng=e['lng'], kind='city' if e['type
               radius=2500 if e['type'] == 'city' else 4000, district=e['district']) for e in ents]
 seeds += [dict(name=n, lat=a, lng=b, kind='extra', radius=2500, district='') for n, a, b in EXTRAS]
 spots, seen = [], set()
-if '--only-extras2' in sys.argv:   # הוספה למאגר קיים: רק מקומות חדשים, בלי לאבד את הקיים
+GROUP_KM = 0.3
+if '--wide-missing' in sys.argv:   # רדיוס חיפוש וקיבוץ גדולים, רק למקומות מ-EXTRAS2 שחסרים במאגר (מתווספים לקיים)
+    spots = json.loads((ROOT / 'data/photos.json').read_text(encoding='utf-8'))
+    have = {sp['seed'] for sp in spots}
+    seeds = [dict(name=n, lat=a, lng=b, kind='extra', radius=7000, district='') for n, a, b in EXTRAS2 if n not in have]
+    seen = {'File:' + p['title'] for sp in spots for p in sp['photos']}
+    GROUP_KM = 1.2
+elif '--only-extras2' in sys.argv:   # הוספה למאגר קיים: רק מקומות חדשים, בלי לאבד את הקיים
     seeds = [dict(name=n, lat=a, lng=b, kind='extra', radius=3000, district='') for n, a, b in EXTRAS2]
     spots = json.loads((ROOT / 'data/photos.json').read_text(encoding='utf-8'))
     seen = {'File:' + p['title'] for sp in spots for p in sp['photos']}
@@ -111,7 +118,7 @@ for si, s in enumerate(seeds):
     used = set()
     for a in good:
         if a['title'] in used: continue
-        grp = [b for b in good if b['title'] not in used and km(a['lat'], a['lng'], b['lat'], b['lng']) < 0.3]
+        grp = [b for b in good if b['title'] not in used and km(a['lat'], a['lng'], b['lat'], b['lng']) < GROUP_KM]
         for b in grp: used.add(b['title']); seen.add('File:' + b['title'])
         for b in grp: used.add(b['title']); seen.add('File:' + b['title'])
         if len(grp) < MIN_ANGLES: continue          # רק מקומות עם לפחות 3 זוויות
