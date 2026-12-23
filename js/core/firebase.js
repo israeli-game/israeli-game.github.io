@@ -39,7 +39,7 @@ export async function submitResult({ date, game, mode, score }) {
     batch.set(F.doc(db, 'summaries', key), { n: F.increment(1), ['b' + b]: F.increment(1) }, { merge: true });
     await timeout(batch.commit(), 10000);
     return 'ok';
-  } catch (e) { console.info('[cloud] שמירת תוצאה נכשלה:', e.code || e.message); return e.code === 'permission-denied' ? 'denied' : 'fail'; }
+  } catch (e) { console.info('[cloud] שמירת תוצאה נכשלה:', e.code || e.message, JSON.stringify({ key, uid, b, score })); return e.code === 'permission-denied' ? 'denied' : 'fail'; }
 }
 
 // קורא את מסמך הסיכום היחיד: { n, h:[10 מונים] } או null
