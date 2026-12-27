@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סקירת תמונות – איפה אני בארץ?</title>
+<style>
+:root{--frost:#F5F9FF;--ice:#D7EFFF;--sky:#AFCBFF;--ocean:#6898C6;--steel:#3F5F7F;--good:#5FB38A;--meh:#E0A93F;--bad:#D9776F}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Arial,sans-serif;background:var(--frost);color:var(--steel);display:flex;flex-direction:column;min-height:100vh}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--ice);font-size:.9rem}
+header b{font-size:1.05rem}.pill{background:var(--ice);border-radius:999px;padding:3px 10px}.pill.g{background:#e3f4ec}.pill.m{background:#fbf0d8}.pill.b{background:#f9e3e1}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:12px;gap:10px}
+#view{position:relative;width:min(100%,1100px);height:min(62vh,700px);background:#000;border-radius:14px;overflow:hidden;display:grid;place-items:center}
+#view img{max-width:100%;max-height:100%;object-fit:contain}
+#badge{position:absolute;top:10px;inset-inline-start:10px;padding:5px 12px;border-radius:999px;font-weight:700;color:#fff;background:#0008}
+#badge.good{background:var(--good)}#badge.meh{background:var(--meh)}#badge.bad{background:var(--bad)}
+#info{text-align:center;font-size:.95rem}#info b{font-size:1.15rem}#info small{display:block;color:var(--ocean)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;border:0;border-radius:12px;padding:12px 22px;font-weight:700;cursor:pointer;color:#fff;font-size:1rem}
+button.g{background:var(--good)}button.m{background:var(--meh)}button.b{background:var(--bad)}button.n{background:#fff;color:var(--steel);border:1.5px solid var(--sky)}
+button kbd{background:#fff3;border-radius:6px;padding:1px 7px;margin-inline-start:6px;font-size:.8rem}
+#strip{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#strip img{width:96px;height:68px;object-fit:cover;border-radius:8px;border:4px solid transparent;cursor:pointer;opacity:.85}
+#strip img.cur{outline:3px solid var(--steel)}#strip img.good{border-color:var(--good)}#strip img.meh{border-color:var(--meh)}#strip img.bad{border-color:var(--bad)}
+.opts{display:flex;gap:14px;align-items:center;font-size:.85rem}
+.hint{font-size:.8rem;color:var(--ocean);text-align:center;max-width:900px}
+#sum{position:fixed;inset:0;background:#10202ecc;display:none;place-items:center;z-index:9}#sum>div{background:#fff;border-radius:16px;padding:22px;max-width:520px;line-height:1.7}
+</style></head><body>
+<header><b>סקירת תמונות</b>
+ <span class="pill" id="pos"></span><span class="pill g" id="cg"></span><span class="pill m" id="cm"></span><span class="pill b" id="cb"></span><span class="pill" id="cu"></span>
+ <span class="pill" id="spots" title="מקומות שיישארו עם לפחות 3 זוויות"></span>
+ <label class="opts"><input type="checkbox" id="onlyUn"> רק לא מסומנות</label>
+ <button class="n" id="sumBtn" style="padding:6px 14px">סיכום</button>
+</header>
+<main>
+ <div id="view"><img id="img" alt=""><span id="badge"></span></div>
+ <div id="info"></div>
+ <div class="btns">
+  <button class="n" id="prev">→ הקודמת</button>
+  <button class="g" data-r="good">טובה<kbd>1</kbd></button>
+  <button class="m" data-r="meh">ככה ככה<kbd>2</kbd></button>
+  <button class="b" data-r="bad">לא טובה<kbd>3</kbd></button>
+  <button class="n" id="next">הבאה ←</button>
+ </div>
+ <div id="strip"></div>
+ <div class="hint">מקשים: 1 טובה · 2 ככה ככה · 3 לא טובה · חצים לניווט · 0 מנקה סימון. הסימון נשמר אוטומטית. טובה = אפשר לזהות את המקום מהתמונה (נוף, חזית, שלט, רחוב); לא טובה = תוכן פנימי, תקריב, אנשים, תמונה חסרת מיקום או לא קשורה.</div>
+</main>
+<div id="sum"><div id="sumBody"></div></div>
+<script>
+let spots=[],R={},list=[],idx=0,saveT;
+const $=id=>document.getElementById(id), key=p=>p.title;
+const rating=p=>R[key(p)]||'';
+async function init(){
+  spots=await (await fetch('../data/photos.json',{cache:'no-store'})).json();
+  try{R=await (await fetch('/api/review')).json()}catch{R=JSON.parse(localStorage.rev||'{}')}
+  build(); const first=list.findIndex(x=>!rating(x.p)); idx=first<0?0:first; show();
+}
+function build(keep){
+  const only=$('onlyUn').checked, cur=list[idx];
+  list=[]; spots.forEach(s=>s.photos.forEach(p=>list.push({s,p})));
+  if(only) list=list.filter(x=>!rating(x.p)||x===cur);
+}
+function counts(){let g=0,m=0,b=0,u=0,all=0;spots.forEach(s=>s.photos.forEach(p=>{all++;const r=rating(p);r==='good'?g++:r==='meh'?m++:r==='bad'?b++:u++}));
+  let s3=0,s3m=0;spots.forEach(s=>{const c={good:0,meh:0};s.photos.forEach(p=>{const r=rating(p);if(c[r]!==undefined)c[r]++});if(c.good>=3)s3++;if(c.good+c.meh>=3)s3m++});
+  return{g,m,b,u,all,s3,s3m}}
+function show(){
+  if(!list.length){$('img').src='';$('info').textContent='אין תמונות להצגה';return}
+  idx=Math.max(0,Math.min(list.length-1,idx)); const {s,p}=list[idx], r=rating(p);
+  $('img').src=p.url; $('badge').textContent={good:'טובה',meh:'ככה ככה',bad:'לא טובה'}[r]||'לא מסומנת'; $('badge').className=r;
+  const sib=s.photos;
+  $('info').innerHTML=`<b>${s.seed}</b> (${s.kind==='city'?'עיר':'אתר'}) <small>${p.license}${p.author?' · '+p.author:''} · ${p.title}</small>`;
+  $('strip').replaceChildren(...sib.map(q=>{const i=document.createElement('img');i.src=q.url;i.className=(q===p?'cur ':'')+rating(q);i.onclick=()=>{const j=list.findIndex(x=>x.p===q);if(j>=0){idx=j;show()}};return i}));
+  const c=counts(); $('pos').textContent=`${idx+1} / ${list.length}`;
+  $('cg').textContent=`טובות ${c.g}`;$('cm').textContent=`ככה ${c.m}`;$('cb').textContent=`לא טובות ${c.b}`;$('cu').textContent=`נותרו ${c.u}`;
+  $('spots').textContent=`מקומות עם 3+ טובות: ${c.s3} (עם ככה-ככה: ${c.s3m})`;
+  for(let k=1;k<=2;k++){const n=list[Math.min(list.length-1,idx+k)];if(n)new Image().src=n.p.url}
+}
+function rate(r){
+  if(!list.length)return; const p=list[idx].p; if(r)R[key(p)]=r; else delete R[key(p)];
+  localStorage.rev=JSON.stringify(R); clearTimeout(saveT); saveT=setTimeout(()=>fetch('/api/review',{method:'POST',body:JSON.stringify(R)}).catch(()=>{}),300);
+  if($('onlyUn').checked){const c=list[idx];list.splice(idx,1);if(idx>=list.length)idx=list.length-1}else idx=Math.min(list.length-1,idx+1);
+  show();
+}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rate(b.dataset.r));
+$('next').onclick=()=>{idx++;show()};$('prev').onclick=()=>{idx--;show()};
+$('onlyUn').onchange=()=>{build();idx=0;show()};
+addEventListener('keydown',e=>{
+  if(e.key==='1')rate('good');else if(e.key==='2')rate('meh');else if(e.key==='3')rate('bad');else if(e.key==='0')rate('');
+  else if(e.key==='ArrowLeft'){idx++;show()}else if(e.key==='ArrowRight'){idx--;show()}else if(e.key==='Escape')$('sum').style.display='none';
+});
+$('sumBtn').onclick=()=>{const c=counts();$('sumBody').innerHTML=`<b>סיכום</b><br>תמונות: ${c.all} · טובות ${c.g} · ככה ככה ${c.m} · לא טובות ${c.b} · לא מסומנות ${c.u}<br>מקומות שיישארו עם 3+ טובות: <b>${c.s3}</b> מתוך ${spots.length}<br>אם נכניס גם ככה-ככה: <b>${c.s3m}</b><br><button class="n" onclick="document.getElementById('sum').style.display='none'">סגירה</button>`;$('sum').style.display='grid'};
+init();
+</script></body></html>
