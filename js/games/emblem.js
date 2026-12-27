@@ -25,7 +25,7 @@ export async function mount(root, ctx) {
   const pool = list.filter(e => e.emblem);
   if (pool.length < 5) { root.append(h('div', { class: 'panel msg err' }, 'סמלי הרשויות עדיין לא הורדו. הריצו: python3 tools/fetch_emblems.py')); return () => {}; }
   const st = ctx.state;
-  if (!st.target || !byId[st.target]) {
+  if (!st.target || !byId[st.target] || (!st.done && !byId[st.target].emblem)) { // גם אם הסמל של היעד השמור הוסר מהנתונים
     Object.assign(st, { target: rng.pick(pool).id, order: revealOrder(rng), guesses: [], hint: false, done: false });
     ctx.save({ target: st.target, order: st.order, guesses: st.guesses, hint: false, done: false });
   }

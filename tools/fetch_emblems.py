@@ -43,7 +43,8 @@ for e in ents:
     keys = {norm(e['name'])} | {norm(a) for a in e['aliases']}
     best = None
     for c in cands:
-        if norm(c['label']) in keys or any(k and (k in norm(c['label']) or norm(c['label']) in k) and len(norm(c['label'])) >= 4 for k in keys):
+        # התאמה מדויקת בלבד (שם/כינוי) – התאמת תת-מחרוזת גרמה לסמלים שגויים (מגידו קיבלה את מגדל העמק)
+        if norm(c['label']) in keys:
             d = km(e['lat'], e['lng'], c['lat'], c['lng'])
             if d < 25 and (best is None or d < best[0]): best = (d, c)
     if not best:

@@ -1720,9 +1720,7 @@
 "lat": 32.57,
 "lng": 35.12,
 "core": false,
-"emblem": "assets/emblems/megiddo.png",
-"emblemLicense": "CC BY-SA 4.0",
-"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Migdal_Haemek.svg"
+"emblem": null
 },
 {
 "id": "menashe",
@@ -1863,9 +1861,7 @@
 "lat": 32.44,
 "lng": 35.46,
 "core": false,
-"emblem": "assets/emblems/beit-shean-valley.png",
-"emblemLicense": "CC BY-SA 3.0",
-"emblemSource": "https://commons.wikimedia.org/wiki/File:Bet_Shean_COA.png"
+"emblem": null
 },
 {
 "id": "emek-hefer",
@@ -1964,9 +1960,7 @@
 "lat": 31.72,
 "lng": 34.6,
 "core": false,
-"emblem": "assets/emblems/hof-ashkelon.png",
-"emblemLicense": "CC BY-SA 3.0",
-"emblemSource": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ashqelon.svg"
+"emblem": null
 },
 {
 "id": "mateh-yehuda",
