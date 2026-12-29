@@ -60,7 +60,7 @@ async function route() {
         if (win) triggerCelebration();
         if (!practice) stopStats = showCloudStats(ctx, score);
         revealResult(root);
-        if (JOURNAL && !practice) { saveStamp(ctx); stampTimers = [setTimeout(linkStamp, 100), setTimeout(showStamp, 1500)]; }
+        if (JOURNAL && !practice) { saveStamp(ctx); stampTimers = [setTimeout(linkStamp, 100), setTimeout(() => { showStamp(); if (win) triggerCelebration(); }, 1500)]; }   // הקונפטי נמשך גם מעל מסך הבול
       },
       goPractice, goDaily: () => { location.hash = `#/${game.id}`; },
       again: () => { if (practice) route(); else goPractice(); },
