@@ -2,3 +2,11 @@
 __pycache__/
 *.log
 tools/.cache/
+
+# קבצים מקומיים של כלי הסקירה והגיבויים - לא עולים לאתר
+data/photo-review.json
+data/*.before-review.json
+data/*.bak
+*.bak
+*.orig
+.env

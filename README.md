@@ -24,7 +24,9 @@ js/games/emblem.js      משחק 3 – סמל הרשות
 js/games/northsouth.js  משחק 4 – מצפון לדרום
 js/core/                daily (זרע יומי) · storage · search · map · voronoi · geo · share · confetti · ui
 data/entities.json      רשויות (נבנה ע"י tools/build_entities.py)
-data/photos.json        צילומים (נבנה ע"י tools/fetch_photos.py)
+data/photos.json        צילומים: מקום, צלם, רישיון, קישור למקור (נבנה ע"י tools/fetch_photos.py)
+assets/photos/          קבצי הצילומים עצמם (WebP), מורדים מ-Wikimedia ע"י tools/localize_photos.py
+photo-credits.html      רשימת קרדיטים מלאה (נבנית ע"י tools/build_credits.py)
 assets/emblems/         סמלי רשויות (tools/fetch_emblems.py)
 tools/                  סקריפטי Python להכנת הנתונים (לא נטענים באתר)
 ```
@@ -34,6 +36,18 @@ tools/                  סקריפטי Python להכנת הנתונים (לא נ
 python3 tools/build_entities.py     # אחרי עריכת רשימת הרשויות
 python3 tools/fetch_emblems.py      # סמלים מ-Wikidata/Commons
 python3 tools/fetch_photos.py       # צילומים (ברירת מחדל: Public Domain / CC0 בלבד)
+python3 -I tools/localize_photos.py          # מוריד ומכווץ את הצילומים החדשים אל assets/photos (איטי בכוונה)
+python3 -I tools/localize_photos.py --apply  # מכוון את data/photos.json לקבצים המקומיים (חובה אחרי fetch_photos)
+python3 -I tools/build_credits.py            # מרענן את photo-credits.html
+python3 tools/stamp.py
+```
+
+## עצמאות מהמחשב האישי ומשירותים חיצוניים
+- האתר לא טוען כלום מ-Wikimedia בזמן ריצה: כל הצילומים, הסמלים, המפות והגופנים הם קבצים באתר. השרתים החיצוניים היחידים הם GitHub Pages (אחסון) ו-Firebase (התחברות אנונימית וסטטיסטיקה), וה-CSP ב-`index.html` מאפשר רק אותם.
+- נתונים סטטיים (יישובים, רשויות, צילומים) הם קבצי JSON באתר ולא מסמכים ב-Firestore, כדי לא לצרוך קריאות ממכסת Spark. ב-Firestore נשארים רק מונים אנונימיים ופניות.
+- Firebase Storage לא בשימוש (דורש תוכנית Blaze בתשלום).
+- לא לשמור בפרויקט נתיבים מוחלטים, שם משתמש, דוא"ל או טוקנים. תיקיות העבודה המקומיות (`tools/.cache`, `data/photo-review.json`, `data/*.before-review.json`, `*.bak`, `.env`) מוחרגות ב-`.gitignore`; גיבויים נשמרים מחוץ לתיקיית הפרויקט.
+- כשמוסיפים צילום: חובה לשמור את שם הצלם, הרישיון והקישור לדף המקור (השדות author, license, page) – הכלים עושים זאת אוטומטית.
 ```
 
 ## סטטיסטיקות מול שחקנים אחרים (Firebase)

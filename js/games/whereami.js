@@ -1,4 +1,4 @@
-// משחק 2 – איפה אני בארץ? (בסגנון GeoGuessr): 2 סבבים, צילום אמיתי (Wikimedia Commons, נבנה מראש ב-data/photos.json),
+// משחק 2 – איפה אני בארץ? (בסגנון GeoGuessr): 2 סבבים, צילום אמיתי (Wikimedia Commons, מורדות מראש אל assets/photos ומתועדות ב-data/photos.json),
 // מפה אינטראקטיבית לנעיצת סיכה, וניקוד מותאם לגודל ישראל.
 import { h } from '../core/ui.js';
 import { shareButtons } from '../core/share.js';
@@ -198,7 +198,7 @@ export async function mount(root, ctx) {
       h('div', { class: 'result' }, h('h3', {}, `סבב ${i + 1}: ${g.score.toLocaleString('he')} נקודות`), h('p', {}, `הייתם במרחק ${fmtKm(g.km)} מהמיקום האמיתי`),
         h('div', { class: 'scorebar' }, bar)),
       mapBox, h('div', { class: 'share-row' }, h('button', { class: 'btn primary', onclick: () => last ? finishGame() : playRound(i + 1) }, last ? 'לתוצאה הסופית' : 'לסבב הבא')),
-      h('p', { style: 'font-size:.75rem;color:#6898C6;text-align:center;margin:0' }, 'צילום: ', spot.photos.map((p, k) => h('a', { href: p.page, target: '_blank', rel: 'noopener', style: 'color:inherit' }, `${p.author || 'Wikimedia Commons'} (${p.license})${k < spot.photos.length - 1 ? ' · ' : ''}`))));
+      h('p', { style: 'font-size:.75rem;color:#6898C6;text-align:center;margin:0' }, 'צילום: ', spot.photos.map((p, k) => h('span', {}, h('a', { href: p.page, target: '_blank', rel: 'noopener noreferrer', style: 'color:inherit' }, p.author || 'Wikimedia Commons'), ' (', p.licenseUrl ? h('a', { href: p.licenseUrl, target: '_blank', rel: 'noopener noreferrer', style: 'color:inherit' }, p.license) : p.license, ')', k < spot.photos.length - 1 ? ' · ' : '')), ' · הצילומים הוקטנו וכווצו לצורך האתר.'));
     gg.append(panel);
     requestAnimationFrame(() => bar.style.width = g.score / 50 + '%');
     const mapEl = h('div', { class: 'gg-leaf', style: 'position:absolute;inset:0;direction:ltr' }); mapBox.style.position = 'relative'; mapBox.append(mapEl);
