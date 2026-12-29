@@ -23,7 +23,7 @@ export function cloud() {
     try {
       const [{ initializeApp }, A, F] = await timeout(Promise.all([
         import(CDN + 'firebase-app.js'), import(CDN + 'firebase-auth.js'), import(CDN + 'firebase-firestore.js')]), 12000);
-      const app = initializeApp(CFG), auth = A.getAuth(app);
+      const app = initializeApp(CFG), auth = A.initializeAuth(app, { persistence: [A.indexedDBLocalPersistence, A.browserLocalPersistence] });   // בלי מנגנון ההתחברות עם חלון קופץ: פחות סקריפטים חיצוניים (apis.google.com)
       await timeout(auth.authStateReady(), 8000);
       if (!auth.currentUser) await timeout(A.signInAnonymously(auth), 10000);
       return { db: F.getFirestore(app), uid: auth.currentUser.uid, F };
@@ -54,4 +54,26 @@ export async function fetchSummary({ date, game, mode }) {
     const d = snap.exists() ? snap.data() : {};
     return { n: d.n || 0, h: Array.from({ length: BUCKETS }, (_, i) => d['b' + i] || 0) };
   } catch (e) { console.info('[cloud] קריאת סיכום נכשלה:', e.code || e.message); return null; }
+}
+
+// תיבת פניות: כותב מסמך אחד באוסף feedback (create-only; קריאה רק דרך Firebase Console). מחזיר 'ok' | 'denied' | 'fail'
+export async function submitFeedback({ type, text, contact }) {
+  if (LOCAL) return 'ok';                                    // בהרצה מקומית לא כותבים לבסיס הנתונים האמיתי
+  const c = await cloud(); if (!c) return 'fail';
+  const { db, uid, F } = c;
+  let n = 0; try { n = Math.min(99, +localStorage.getItem('israeli.fb') || 0); } catch { /* מצב פרטי */ }
+  const data = { type, text: text.slice(0, 1000), page: (location.hash || '#/').slice(0, 80), vp: `${innerWidth}x${innerHeight}`,
+    design: document.body.classList.contains('journal') ? 'journal' : 'classic', t: F.serverTimestamp() };
+  if (contact) data.contact = contact.slice(0, 100);
+  for (let tries = 0; tries < 3 && n < 100; tries++, n++) {      // אם המספר תפוס (למשל אחרי ניקוי חלקי) מנסים את הבא
+    try {
+      await timeout(F.setDoc(F.doc(db, 'feedback', `${uid}_${n}`), data), 10000);
+      try { localStorage.setItem('israeli.fb', String(n + 1)); } catch { /* מצב פרטי */ }
+      return 'ok';
+    } catch (e) {
+      console.info('[cloud] שליחת פנייה נכשלה:', e.code || e.message);
+      if (e.code !== 'permission-denied') return 'fail';
+    }
+  }
+  return 'denied';
 }

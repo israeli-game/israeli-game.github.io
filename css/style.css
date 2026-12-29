@@ -261,3 +261,37 @@ table.st td:first-child,table.st th:first-child{text-align:start}
 .gg.gg-res .gg-top{background:var(--frost);color:var(--ocean);border-bottom:1px solid var(--ice);padding:12px 14px}
 .gg.gg-res .gg-top .icon-btn{color:var(--ocean)}
 .gg.gg-res .gg-result{position:relative;inset:auto;max-width:560px;width:100%;margin:0 auto}
+
+/* ---------- מידע ופרטיות ---------- */
+.info-links{text-align:center;font-size:.8rem;color:var(--steel);padding:14px 8px calc(10px + env(safe-area-inset-bottom));line-height:1.9}
+.info-links a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 3px}
+.info-links a:hover,.info-links a:focus-visible{color:var(--ocean)}
+.info-links.in-modal{padding:0 0 6px;text-align:start}
+.info-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 12px;justify-content:center}
+.info-tabs a{padding:7px 12px;border-radius:999px;border:1.5px solid var(--sky);background:#fff;color:var(--steel);font-weight:700;font-size:.85rem;text-decoration:none}
+.info-tabs a[aria-current=page]{background:var(--ocean);border-color:var(--ocean);color:#fff}
+.info-tabs a:focus-visible,.info-body a:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+.info-body{padding:6px 18px 18px;line-height:1.65;font-size:.95rem;margin-bottom:14px}
+.info-body h1{margin:14px 0 2px;font-size:1.3rem}.info-body h3{margin:18px 0 4px;font-size:1.02rem}
+.info-body p{margin:6px 0}.info-body ul{margin:6px 0;padding-inline-start:20px}.info-body li{margin:4px 0}
+.info-body .upd{color:var(--steel);font-size:.82rem}
+.info-body a{color:#23588f;text-decoration:underline;text-underline-offset:2px}
+.info-body .info-act{margin:16px 0 4px}
+.info-store{display:grid;gap:8px;margin:8px 0}
+.info-store .row{display:grid;gap:2px;border:1px solid var(--ice);border-radius:10px;padding:8px 12px;background:#fbfdff}
+.info-store b{font-size:.9rem;text-align:start;unicode-bidi:plaintext}.info-store small{color:var(--steel)}.info-store span{font-size:.9rem}
+
+/* ---------- תיבת פניות ---------- */
+.linkbtn{background:none;border:0;padding:6px 3px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.info-body .linkbtn{color:#23588f;padding:0}.linkbtn:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+.fb-form{display:grid;gap:6px}
+.fb-lbl{font-weight:700;font-size:.88rem;margin-top:6px}
+.fb-kinds{display:flex;flex-wrap:wrap;border-radius:18px;justify-self:start}
+.fb-kinds button{padding:8px 12px;font-size:.88rem}
+.fb-hint{margin:2px 0}
+.fb-text,.fb-contact{width:100%;font:inherit;color:var(--ocean);background:#fff;border:1.5px solid var(--sky);border-radius:12px;padding:10px 12px}
+.fb-text{resize:vertical;min-height:110px}
+.fb-text:focus,.fb-contact:focus{outline:2px solid var(--steel);outline-offset:1px}
+.fb-trap{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
+.fb-msg{min-height:1.3em;margin:2px 0;color:#a8473f;font-size:.88rem}
+.fb-form .share-row{display:flex;justify-content:center;margin-top:4px}

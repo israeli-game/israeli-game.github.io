@@ -13,6 +13,7 @@ import { mountJournal, journalHeader } from './hub-journal.js';
 import { openStamp, saveStamp, closeStamp, attachStampLink } from './stamps.js';
 import { mountAlbum } from './album.js';
 import { fly, birdSpot, headBird } from './hoopoe.js';
+import { mountInfo } from './legal.js';
 
 const app = document.getElementById('app');
 let cleanup = null, world = null;
@@ -37,6 +38,7 @@ async function route() {
   document.body.classList.remove('in-game');
   if (JOURNAL) document.documentElement.dataset.g = game?.id || '';
   if (JOURNAL && id === 'album') { cleanup = mountAlbum(app, journalHeader()); return; }
+  if (id === 'info') { cleanup = mountInfo(app, JOURNAL ? journalHeader() : topbar({ title: 'מידע ופרטיות', back: true }), sub); return; }
   if (!game) { cleanup = JOURNAL ? mountJournal(app) : mountHub(app); return; }
 
   const practice = sub === 'practice', mode = store.getMode();

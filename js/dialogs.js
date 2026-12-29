@@ -3,6 +3,7 @@ import { h, modal, toast } from './core/ui.js';
 import * as store from './core/storage.js';
 import { GAMES } from './games/registry.js';
 import { MODE_SHORT } from './core/entities.js';
+import { infoLinks } from './legal.js';
 
 export function openHelp(game) {
   const body = game
@@ -44,6 +45,7 @@ export function openSettings() {
   modal('הגדרות', h('div', {},
     h('p', {}, 'ההתקדמות, הסטטיסטיקות והרצף נשמרים בדפדפן שלכם בלבד (localStorage).'),
     h('p', {}, 'צילומי המפה (איפה אני בארץ?) וסמלי הרשויות נלקחים מ-Wikimedia Commons; פרטי הרישיון מוצגים במשחק.'),
+    h('p', {}, 'פרטיות, עוגיות, הנגשה וקרדיטים:'), infoLinks('info-links in-modal'),
     h('div', { class: 'share-row' }, h('button', { class: 'btn', onclick: () => {
       if (confirm('למחוק את כל ההתקדמות, הסטטיסטיקות והרצף?')) { store.resetAll(); toast('הנתונים נמחקו'); location.hash = '#/'; location.reload(); }
     } }, 'איפוס כל הנתונים'))));

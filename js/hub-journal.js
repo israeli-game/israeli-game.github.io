@@ -6,6 +6,7 @@ import { MODES } from './core/entities.js';
 import { openHelp, openStats, openSettings } from './dialogs.js';
 import { ORDER, gameOf, stampEl, stampOf, stampCount, peekStamps } from './stamps.js';
 import { headBird } from './hoopoe.js';
+import { infoLinks } from './legal.js';
 
 const IC = {
   gear: '<path d="M12 3h4l.8 3.2 2.3 1 2.9-1.7 2.8 2.8-1.7 2.9 1 2.3 3.2.8v4l-3.2.8-1 2.3 1.7 2.9-2.8 2.8-2.9-1.7-2.3 1L16 28h-4l-.8-3.2-2.3-1-2.9 1.7-2.8-2.8 1.7-2.9-1-2.3L1.2 17v-4l3.2-.8 1-2.3L3.7 7l2.8-2.8 2.9 1.7 2.3-1z" transform="translate(2.300 1.200) scale(.9)"/><circle cx="15" cy="15" r="4.3"/>',
@@ -74,7 +75,7 @@ export function mountJournal(root) {
     trail.innerHTML = `<svg viewBox="0 0 424 ${H}" fill="none" stroke="#34618a" stroke-width="3" stroke-dasharray="8 6"><path d="${d.join('')}"/><g fill="#34618a" stroke="none">${dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5"/>`).join('')}</g></svg>`;
   }
   root.replaceChildren(journalHeader(), h('main', { class: 'scene' }, h('i', { class: 'brush', 'aria-hidden': 'true' }), seg, hint,
-    trail, cards, end));
+    trail, cards, end), infoLinks());
   render(); drawTrail();
   const ro = new ResizeObserver(drawTrail); ro.observe(trail);
   const t = setInterval(() => { cd.textContent = fmtCountdown(msUntilMidnight()); if (msUntilMidnight() > 86399000) render(); }, 1000);

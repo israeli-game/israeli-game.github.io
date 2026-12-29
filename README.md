@@ -39,3 +39,6 @@ python3 tools/fetch_photos.py       # צילומים (ברירת מחדל: Publi
 ## סטטיסטיקות מול שחקנים אחרים (Firebase)
 `js/core/firebase.js` (חיבור, טעינה מ-CDN, כשל שקט) · `js/core/cloudstats.js` (שליחה + כרטיס התפלגות במסך הסיום) · `firestore.rules` (חוקי אבטחה – מדביקים ב-Firebase Console › Firestore › Rules › Publish).
 מבנה: `summaries/{תאריך}_{משחק}_{מצב}` = `{n, b0..b9}` (מסמך אחד לקריאה), ו-`results/{…}_{uid}` = תוצאה אחת לשחקן (מונע כפילות).
+
+## תיבת פניות
+`js/feedback.js` (טופס: תקלה / פער בתוכן / הצעה) · `submitFeedback` ב-`js/core/firebase.js` · אוסף `feedback` ב-Firestore. הכתיבה פתוחה רק ליצירה (ראו `firestore.rules`), והקריאה רק דרך Firebase Console › Firestore Database › feedback.

@@ -6,6 +6,12 @@ service cloud.firestore {
     function keyOk(key) {
       return key.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]_(jerusalem|whereami|northsouth|emblem)_(cities|extended|all)$');
     }
+    // התאריך במפתח חייב להיות קרוב להיום (מונע כתיבה לימים רחוקים, למשל 2099)
+    function dateOk(key) {
+      let d = key[0:10].split('-');
+      let t = timestamp.date(int(d[0]), int(d[1]), int(d[2]));
+      return t > request.time - duration.value(2, 'd') && t < request.time + duration.value(2, 'd');
+    }
     function resultPath(key) {
       return /databases/$(database)/documents/results/$(key + '_' + request.auth.uid);
     }
@@ -20,6 +26,7 @@ service cloud.firestore {
         && rid.split('_').size() == 4
         && rid.split('_')[3] == request.auth.uid
         && keyOk(rid.split('_')[0] + '_' + rid.split('_')[1] + '_' + rid.split('_')[2])
+        && dateOk(rid.split('_')[0])
         && request.resource.data.keys().hasOnly(['b', 's'])
         && request.resource.data.keys().hasAll(['b', 's'])
         && request.resource.data.b is int && request.resource.data.b >= 0 && request.resource.data.b <= 9
@@ -32,10 +39,10 @@ service cloud.firestore {
       allow read: if true;
       allow delete: if false;
 
-      allow create: if request.auth != null && keyOk(key)
+      allow create: if request.auth != null && keyOk(key) && dateOk(key)
         && !exists(resultPath(key)) && existsAfter(resultPath(key))
         && createOk(key);
-      allow update: if request.auth != null && keyOk(key)
+      allow update: if request.auth != null && keyOk(key) && dateOk(key)
         && !exists(resultPath(key)) && existsAfter(resultPath(key))
         && updateOk(key);
 
@@ -50,6 +57,22 @@ service cloud.firestore {
           && request.resource.data.n == resource.data.n + 1
           && request.resource.data[f] == resource.data.get(f, 0) + 1;
       }
+    }
+
+    // תיבת פניות: כל משתמש (גם אנונימי) יכול רק ליצור פנייה חדשה. לא קוראים מהאתר – רק אני, דרך Firebase Console.
+    // המזהה: <uid>_<מספר 0-99>, כלומר עד 100 פניות למשתמש, ואי אפשר לדרוס פנייה קיימת.
+    function strOk(v, max) { return v is string && v.size() <= max; }
+    match /feedback/{fid} {
+      allow read, update, delete: if false;
+      allow create: if request.auth != null
+        && fid.matches('^' + request.auth.uid + '_[0-9]{1,2}$')
+        && request.resource.data.keys().hasOnly(['type', 'text', 'page', 'vp', 'design', 'contact', 'v', 't'])
+        && request.resource.data.keys().hasAll(['type', 'text', 'page', 'vp', 'design', 't'])
+        && request.resource.data.type in ['bug', 'gap', 'idea']
+        && strOk(request.resource.data.text, 1000) && request.resource.data.text.size() >= 3
+        && strOk(request.resource.data.page, 80) && strOk(request.resource.data.vp, 20) && strOk(request.resource.data.design, 12)
+        && strOk(request.resource.data.get('contact', ''), 100) && strOk(request.resource.data.get('v', ''), 20)
+        && request.resource.data.t == request.time;
     }
   }
 }
