@@ -8,6 +8,8 @@ const CFG = { apiKey: 'AIzaSyA_NWIdB1-W1Wltj5LNLOCH9Dh-4c_C1NM', authDomain: 'is
   storageBucket: 'israeli-game.firebasestorage.app', messagingSenderId: '77079528077', appId: '1:77079528077:web:cffeb208bf5c4e8ac458c4' };
 const CDN = 'https://www.gstatic.com/firebasejs/10.14.1/';
 
+// הרצה מקומית לא שולחת תוצאות לסטטיסטיקה האמיתית של השחקנים
+const LOCAL = !location.hostname.endsWith('github.io');
 export const BUCKETS = 10;
 const MAX_SCORE = { whereami: 10000 };                     // שאר המשחקים: 0–100
 export const bucketOf = (game, score) => Math.max(0, Math.min(BUCKETS - 1, Math.floor(score / (MAX_SCORE[game] || 100) * BUCKETS)));
@@ -31,6 +33,7 @@ export function cloud() {
 
 // כותב תוצאה + מגדיל מונים בבת אחת. מחזיר 'ok' | 'denied' (כבר נשלח / חוקים לא פורסמו) | 'fail' (כדאי לנסות שוב)
 export async function submitResult({ date, game, mode, score }) {
+  if (LOCAL) return 'ok';
   const c = await cloud(); if (!c) return 'fail';
   const { db, uid, F } = c, key = keyOf(date, game, mode), b = bucketOf(game, score);
   try {
@@ -44,6 +47,7 @@ export async function submitResult({ date, game, mode, score }) {
 
 // קורא את מסמך הסיכום היחיד: { n, h:[10 מונים] } או null
 export async function fetchSummary({ date, game, mode }) {
+  if (LOCAL) return { n: 0, h: Array(BUCKETS).fill(0) };
   const c = await cloud(); if (!c) return null;
   try {
     const snap = await timeout(c.F.getDoc(c.F.doc(c.db, 'summaries', keyOf(date, game, mode))), 8000);

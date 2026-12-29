@@ -12,6 +12,7 @@ block = '<!--importmap--><script type="importmap">' + json.dumps({'imports': imp
 idx = root / 'index.html'; s = idx.read_text(encoding='utf-8')
 s = re.sub(r'js/main\.js(\?v=\w+)?"', f'js/main.js?v={h(root / "js/main.js")}"', s)
 s = re.sub(r'css/style\.css(\?v=\w+)?"', f'css/style.css?v={h(root / "css/style.css")}"', s)
+s = re.sub(r'css/journal\.css(\?v=\w+)?"', f'css/journal.css?v={h(root / "css/journal.css")}"', s)
 if '<!--importmap-->' in s: s = re.sub(r'<!--importmap-->.*?<!--/importmap-->', lambda m: block, s, flags=re.S)
 else: s = s.replace('  <link rel="stylesheet"', '  ' + block + '\n  <link rel="stylesheet"', 1)
 idx.write_text(s, encoding='utf-8')

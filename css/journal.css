@@ -1,0 +1,193 @@
+/* עיצוב "גלויות ובולים". חל רק כשיש class="journal" על body; css/style.css של העיצוב הקודם לא השתנה. */
+body.journal{--frost:#edf5fd;--ice:#dbe9f7;--sky:#b4c6da;--steel:#3d6c9c;--ocean:#1c3c5e;--vh:100vh;--u:max(.7px,min(100vw/424,460px/424,var(--vh)/752));--w:calc(424*var(--u));background:var(--frost);font-family:"Assistant","Heebo","Arial Hebrew",system-ui,Arial,sans-serif}
+@supports(height:100dvh){body.journal{--vh:100dvh}}
+html.no-scroll{overflow:hidden}
+.ink-defs{position:absolute;width:0;height:0;overflow:hidden}
+.journal .app:not(:has(.game)){max-width:var(--w);padding:0;min-height:var(--vh)}
+.journal .card,.journal .panel{border-width:1px}
+/* כותרת */
+.j-head{position:relative;z-index:5;height:calc(70*var(--u));flex:none;background:#fff;box-shadow:0 2px 6px rgba(40,70,110,.28)}
+.j-logo{position:absolute;right:calc(81*var(--u));top:calc(17*var(--u));font-size:calc(37*var(--u));line-height:calc(50*var(--u));font-weight:700;color:#1c3c5e;text-decoration:none}
+.j-bird{position:absolute;left:calc(346*var(--u));top:calc(9*var(--u));width:calc(62*var(--u));height:calc(84*var(--u));background:url(../assets/journal/hoopoe-header.webp) 0 0/100% 100%;pointer-events:none;transform-origin:45% 74%;animation:look 7s ease-in-out infinite}
+.j-ics{position:absolute;left:calc(15*var(--u));top:calc(17*var(--u));display:flex;direction:ltr}
+.j-ic{width:calc(46*var(--u));height:calc(46*var(--u));padding:calc(8*var(--u));border:0;background:none}
+.j-ic svg{display:block;width:100%;height:100%;fill:none;stroke:#1c3c5e;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.journal :is(.j-ic,.j-btn,.j-link,.pc,.bk,.slot,.fold,.stamp-row,.j-tabs button):focus-visible{outline:2px solid #23588f;outline-offset:2px}
+/* בית */
+.scene{position:relative;flex:1 0 calc(680*var(--u));--x:max(0px,calc(var(--vh) - 752*var(--u)))}
+.scene>i.brush{position:absolute;left:calc(16*var(--u));top:calc(-4*var(--u));width:calc(100*var(--u));height:calc(46*var(--u));background:url(../assets/journal/brush.webp) 0 0/100% 100%}
+.j-tabs{position:absolute;left:calc(25*var(--u));top:calc(40*var(--u) + var(--x)*.05);width:calc(374*var(--u));height:calc(44*var(--u));border:1.5px solid #98a9bd;border-radius:calc(23*var(--u));display:flex;align-items:center;padding:0 calc(5*var(--u))}
+.j-tabs button{border:0;background:none;padding:0;height:calc(35*var(--u));border-radius:calc(18*var(--u));font-size:calc(16.5*var(--u));color:#1c3c5e;white-space:nowrap;flex:1}
+.j-tabs button:nth-child(2){flex:1.15}
+.j-tabs button[aria-pressed=true]{background:#23588f;color:#fff;font-weight:600}
+.j-tabs button[aria-pressed=false]+button[aria-pressed=false]{background:linear-gradient(#98a9bd,#98a9bd) 100% 50%/1.5px calc(20*var(--u)) no-repeat;border-radius:0}
+.j-hint{position:absolute;top:calc(88*var(--u) + var(--x)*.08);left:0;right:0;margin:0;text-align:center;font-size:calc(15*var(--u));color:#1c3c5e}
+.trail{position:absolute;inset:0;pointer-events:none}.trail svg{display:block;width:100%;height:100%}
+.pc{position:absolute;width:calc(167*var(--u));height:calc(187*var(--u));background:#fff;border:1px solid #b9bfc4;box-shadow:0 calc(3*var(--u)) calc(7*var(--u)) rgba(50,70,100,.25);color:#111;text-decoration:none;text-align:center;padding-top:calc(149*var(--u));transform:rotate(var(--r));transition:transform .15s,box-shadow .15s}
+.pc:hover{box-shadow:0 calc(7*var(--u)) calc(16*var(--u)) rgba(50,70,100,.3)}.pc:active{transform:rotate(var(--r)) scale(.98)}
+.pc .ph{position:absolute;left:calc(10*var(--u));top:calc(10*var(--u));width:calc(146*var(--u));height:calc(131*var(--u));outline:1px solid #9aa9b8;background-size:100% 100%}
+.pc b{display:block;font-size:calc(16*var(--u));line-height:calc(17*var(--u))}.pc small{display:block;font-size:calc(10.3*var(--u));line-height:calc(17*var(--u));white-space:nowrap}
+.pc-whereami{left:calc(24*var(--u));top:calc(118*var(--u) + var(--x)*0.12);--r:-1.9deg}.pc-jerusalem{left:calc(232*var(--u));top:calc(196*var(--u) + var(--x)*0.3);height:calc(199*var(--u));padding-top:calc(144*var(--u));--r:2.2deg}
+.pc-emblem{left:calc(24.5*var(--u));top:calc(318*var(--u) + var(--x)*0.45);--r:-1.7deg}.pc-northsouth{left:calc(232.5*var(--u));top:calc(411*var(--u) + var(--x)*0.75);--r:2.2deg}
+.pc .mini{position:absolute;width:calc(52*var(--u));left:calc(-10*var(--u));top:calc(-12*var(--u))}.pc-whereami .mini,.pc-emblem .mini{left:auto;right:calc(-10*var(--u))}
+@keyframes look{0%,34%,100%{transform:none}38%{transform:rotate(-4deg)}46%{transform:rotate(-4deg) translateY(-1%)}50%{transform:rotate(3deg)}58%{transform:rotate(3deg)}62%,100%{transform:none}}
+.bk-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-right:calc(9*var(--u));direction:rtl;background:url(../assets/journal/album-small.webp) 0 0/100% 100%;filter:drop-shadow(0 3px 5px rgba(50,40,30,.45));color:#f3d595;text-shadow:0 1px 1px #3c1e10}
+.bk-cover b{font-size:calc(16*var(--u));line-height:calc(19*var(--u))}.bk-cover small{font-size:calc(12*var(--u));line-height:calc(16*var(--u))}
+.peek{position:absolute;width:calc(27*var(--u));left:calc(-14*var(--u));top:calc((4 + var(--i)*17)*var(--u));transform:rotate(calc((var(--i) - 1)*6deg - 4deg))}
+/* בול */
+.stamp{position:relative;width:100%;aspect-ratio:600/740;background-size:100% 100%;transform:rotate(var(--tilt));filter:drop-shadow(0 3px 5px rgba(50,70,100,.32))}
+.stamp .ov{position:absolute;inset:0;width:100%;height:100%;overflow:visible;font-family:"Assistant",Arial,sans-serif}
+.stamp .hand{font-family:"Gveret Levin","Assistant",cursive}
+.slot{display:grid;place-items:center;width:100%;aspect-ratio:600/740;border:2px dashed #7f9cbc;border-radius:4px;color:#6485a9;text-decoration:none;font-size:calc(26*var(--u))}
+/* קיבלת בול */
+.stamp-screen{position:fixed;inset:0;z-index:90;overflow:auto;background:var(--frost);animation:fade .25s}
+.stamp-screen .j-head{max-width:none}.stamp-screen .j-head,.stamp-screen .j-col{width:var(--w);margin-inline:auto}
+.j-col{display:flex;flex-direction:column;align-items:center;padding:calc(12*var(--u)) calc(18*var(--u)) calc(calc(14*var(--u)) + env(safe-area-inset-bottom));color:#1c3c5e}
+.j-col h2{margin:calc(8*var(--u)) 0 0;font-size:calc(27*var(--u));line-height:calc(36*var(--u))}.j-sub{margin:calc(2*var(--u)) 0 calc(12*var(--u));font-size:calc(15*var(--u));text-align:center}
+.big-stamp{width:calc(262*var(--u));margin:calc(4*var(--u)) 0 calc(16*var(--u));animation:stampin .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes stampin{from{opacity:0;transform:scale(1.5) rotate(7deg)}}
+.j-btns{display:flex;gap:calc(12*var(--u));flex-wrap:wrap;justify-content:center}
+.j-btn{background:#23588f;color:#fff;border:1.5px solid #23588f;font-weight:600;font-size:calc(16.5*var(--u));border-radius:calc(24*var(--u));padding:calc(10*var(--u)) calc(24*var(--u));text-decoration:none}.j-btn.alt{background:#fff;color:#1c3c5e;border-color:#98a9bd}
+.j-link{border:0;background:none;color:#23588f;text-decoration:underline;text-underline-offset:3px;font-size:calc(15*var(--u));padding:calc(9*var(--u))}
+.today{width:100%;display:flex;align-items:flex-end;justify-content:center;gap:calc(8*var(--u))}.today .stamp,.today .slot{width:calc(62*var(--u));flex:none;margin-bottom:calc(8*var(--u))}
+.stamp-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 4px;padding:6px 16px 6px 14px;border:1.5px solid #98a9bd;border-radius:14px;background:#fff;color:#1c3c5e;font-weight:600}.stamp-row .stamp{width:38px}
+@media (prefers-reduced-motion:reduce){.big-stamp,.stamp-screen,.j-bird,.fold.next,.opening,.opening .back{animation:none!important}}
+/* מסך רחב: הפסים הלבנים נמשכים לכל הרוחב */
+body.journal{overflow-x:clip}
+/* אלבום הבולים */
+.journal .app:has(.album-screen){max-width:none}
+.album-screen{--p:min((100vw - 26px)/372,(var(--vh) - 70*var(--u) - 116px)/520,1.45px);height:var(--vh);display:flex;flex-direction:column;align-items:center;overflow:hidden;color:#1c3c5e}
+.album-screen .j-head{width:var(--w)}
+.al-top{width:min(100%,calc(372*var(--p)));display:flex;align-items:center;justify-content:space-between;height:54px;flex:none}.al-top h2{margin:0;font-size:22px}
+.album-screen .j-btn{font-size:14.5px;padding:6px 16px;line-height:22px}.album-screen .j-btn:disabled{opacity:.35}
+.desk{flex:1;display:grid;place-items:center;perspective:1900px;width:100%}
+.book{position:relative;width:calc(360*var(--p));height:calc(514*var(--p));touch-action:pan-y;user-select:none;transform-style:preserve-3d}
+.back{position:absolute;inset:calc(-6*var(--p)) calc(-2*var(--p)) calc(-6*var(--p)) calc(-7*var(--p));border-radius:calc(6*var(--p));background:url(../assets/journal/album-cover.webp) 100% 50%/108% 104%;box-shadow:0 6px 18px rgba(60,40,25,.4)}
+.back:after{content:"";position:absolute;inset:calc(5*var(--p)) calc(4*var(--p)) calc(4*var(--p)) calc(3*var(--p));border-radius:calc(3*var(--p));background:repeating-linear-gradient(90deg,#e9dcbc 0 1px,#c9b88f 1px 2px)}
+.side{position:absolute;top:0;bottom:0;left:0;width:100%}.spread .side{width:50%}.side.right{left:50%}
+.leaf,.lining{position:absolute;inset:0;background:#f3e9d0 url(../assets/journal/album-page.webp) 0 0/100% 100%;border-radius:calc(4*var(--p)) 0 0 calc(4*var(--p));text-align:center;color:#4a3626;padding:calc(22*var(--p)) calc(26*var(--p)) 0 calc(22*var(--p))}
+.leaf:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(270deg,rgba(74,48,26,.42),rgba(74,48,26,.12) 5%,transparent 13%)}
+:is(.right,.rear) :is(.leaf,.lining){border-radius:0 calc(4*var(--p)) calc(4*var(--p)) 0;padding:calc(22*var(--p)) calc(22*var(--p)) 0 calc(26*var(--p))}:is(.right,.rear) .leaf:after{background:linear-gradient(90deg,rgba(74,48,26,.42),rgba(74,48,26,.12) 5%,transparent 13%)}
+.lining{background:#7a4427}
+.frame{position:absolute;inset:calc(9*var(--p)) calc(13*var(--p)) calc(9*var(--p)) calc(9*var(--p));border:1.5px solid rgba(138,98,58,.65);outline:1px solid rgba(138,98,58,.4);outline-offset:calc(-5*var(--p))}:is(.right,.rear) .frame{inset:calc(9*var(--p)) calc(9*var(--p)) calc(9*var(--p)) calc(13*var(--p))}
+.leaf h3{margin:0;font:400 calc(27*var(--p))/calc(32*var(--p)) "Gveret Levin","Assistant",cursive}.leaf p{margin:0 0 calc(7*var(--p));font-size:calc(12.5*var(--p));line-height:calc(18*var(--p))}
+.slots{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:calc(7*var(--p)) calc(12*var(--p))}.slots figure{margin:0}
+.mount{position:relative;display:block;width:calc(142*var(--p));height:calc(175*var(--p));margin:auto;padding:calc(3*var(--p));text-decoration:none}
+.mount.empty{border:1.5px dashed rgba(122,84,48,.6);background:rgba(122,84,48,.07);display:grid;place-items:center;color:#7a4427;font-size:calc(13.5*var(--p));font-weight:600}a.mount.empty:hover{background:rgba(122,84,48,.14)}
+.mount .stamp{width:calc(136*var(--p))}
+.cr{position:absolute;z-index:2;width:calc(17*var(--p));height:calc(17*var(--p));background:#3a2a1f;clip-path:polygon(0 0,100% 0,0 100%);filter:none}.cr.a{left:0;top:0}.cr.b{right:0;top:0;transform:scaleX(-1)}.cr.c{left:0;bottom:0;transform:scaleY(-1)}.cr.d{right:0;bottom:0;transform:scale(-1)}
+.leaf figcaption{font-size:calc(11.5*var(--p));line-height:calc(15*var(--p));margin-top:calc(2*var(--p));white-space:nowrap}
+.intro{display:flex;flex-direction:column;align-items:center;justify-content:center}.intro h3{font-size:calc(36*var(--p));line-height:calc(44*var(--p))}.intro p{font-size:calc(15*var(--p));line-height:calc(24*var(--p));margin-bottom:calc(22*var(--p))}.intro img{width:calc(176*var(--p));mix-blend-mode:multiply}
+.flip{z-index:5;transform-origin:100% 50%;transform-style:preserve-3d}.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face.rear{transform:rotateY(180deg)}
+.cover{position:absolute;inset:calc(-6*var(--p)) calc(-2*var(--p)) calc(-6*var(--p)) calc(-7*var(--p));background:url(../assets/journal/album-cover.webp) 0 0/100% 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(8*var(--p));padding-right:9%;color:#f3d595;text-shadow:0 1px 2px #3c1e10;text-align:center}
+.cover b{font:400 calc(44*var(--p))/calc(48*var(--p)) "Gveret Levin","Assistant",cursive;max-width:calc(220*var(--p))}.cover small{font-size:calc(17*var(--p));letter-spacing:.12em}
+.opening.spread .side.right{visibility:hidden}.opening.spread .back{animation:unroll 1.15s .35s both cubic-bezier(.4,.1,.3,1)}@keyframes unroll{from,35%{clip-path:inset(-30px 50% -30px -30px)}to{clip-path:inset(-30px)}}
+.opening.spread{animation:settle 1.15s .35s both cubic-bezier(.4,.1,.3,1)}@keyframes settle{from{transform:translateX(25%)}}
+.al-nav{height:62px;flex:none;display:flex;align-items:center;justify-content:center;gap:16px}.pgno{min-width:60px;text-align:center;font-size:14px}
+@media (min-width:820px){.album-screen{--p:min((100vw - 60px)/744,(var(--vh) - 70*var(--u) - 116px)/520,1.45px)}.book{width:calc(720*var(--p))}.al-top{width:calc(720*var(--p))}.back{inset:calc(-6*var(--p)) calc(-7*var(--p));background-size:104% 104%}.back:after{inset:calc(5*var(--p)) calc(3*var(--p)) calc(4*var(--p))}}
+.flame{display:block;flex:none;width:calc(26*var(--u));height:calc(31*var(--u));background:url(../assets/journal/flame.webp) 0 0/100% 100%}
+/* ---- מעבר בין עמודים ---- */
+.flyer{position:fixed;left:0;top:0;z-index:300;width:100px;height:56px;pointer-events:none;transform:translate3d(-300px,0,0);transform-origin:50% 60%;will-change:transform,opacity}
+.flyer .bob{position:absolute;inset:0;will-change:transform}.flyer i{position:absolute;display:block;background:0 0/100% 100% no-repeat;will-change:transform}
+.flyer .body{inset:0;background-image:url(../assets/journal/hoopoe-body.webp)}
+.flyer .near,.flyer .far{width:55px;height:67.2px;transform-origin:2.6px 58.5px;transform:scaleY(.94)}
+.flyer .near{left:39.1px;top:-18.8px;background-image:url(../assets/journal/hoopoe-wing-near.webp)}.flyer .far{left:29.5px;top:-24px;background-image:url(../assets/journal/hoopoe-wing-far.webp)}
+.flying .flyer .near{animation:beat .21s ease-in-out infinite alternate}.flying .flyer .far{animation:beat .21s -.025s ease-in-out infinite alternate}.flying .flyer .bob{animation:bob .21s ease-in-out infinite alternate}
+@keyframes beat{from{transform:rotate(-4deg) scaleY(.94)}to{transform:rotate(6deg) scaleY(-.62)}}@keyframes bob{from{transform:translateY(2.5px)}to{transform:translateY(-3px)}}
+.flying .j-bird,.flying .gg-top:before{visibility:hidden}
+.enter>*:not(.topbar):not(.j-head),.enter .album-screen>*:not(.j-head){animation:enter .26s ease-out}@keyframes enter{from{opacity:0;transform:translateY(-6px)}}
+/* ---- תחתית הבית, בלי בר ---- */
+.end{position:absolute;inset:auto 0 0;height:calc(172*var(--u));pointer-events:none;color:#1c3c5e}.end>*{position:absolute}.end a{pointer-events:auto}
+.bk{width:calc(140*var(--u));height:calc(94*var(--u));text-decoration:none;transform:rotate(-3deg);transition:transform .2s}.bk:hover{transform:rotate(0) translateY(-3px)}.bk:active{transform:scale(.97)}
+.stops{position:relative;display:flex;justify-content:space-between;width:calc(96*var(--u));margin-top:calc(5*var(--u))}.stops:before{content:"";position:absolute;left:calc(5*var(--u));right:calc(5*var(--u));top:50%;margin-top:-1px;border-top:2px dashed #34618a}
+.stops u{position:relative;width:calc(13*var(--u));height:calc(13*var(--u));border-radius:50%;border:2.5px solid #34618a;background:#edf5fd}.stops u.on{background:#e8823a;border-color:#e8823a}
+.end .n{font-variant-numeric:tabular-nums;direction:ltr}
+.end-a .bk{left:calc(46*var(--u));bottom:calc(47*var(--u));width:calc(148*var(--u));height:calc(100*var(--u))}
+.end-a .today4{left:calc(40*var(--u));bottom:calc(14*var(--u));width:calc(160*var(--u));display:flex;align-items:center;justify-content:center;gap:calc(10*var(--u));font-size:calc(15*var(--u))}.end-a .stops{width:calc(78*var(--u));margin:0}
+.end-a .note{right:calc(22*var(--u));bottom:calc(10*var(--u));width:calc(172*var(--u));text-align:center;font-size:calc(13.5*var(--u));line-height:calc(20*var(--u))}.end-a .note>div:first-child{display:flex;align-items:center;justify-content:center;gap:calc(5*var(--u));font-size:calc(15.5*var(--u))}.end-a .note .flame{width:calc(20*var(--u));height:calc(24*var(--u))}.end-a .note .n{margin-right:calc(5*var(--u))}
+/* ---- עמודי המשחקים: אותו עולם של השביל ---- */
+.journal .topbar{height:calc(70*var(--u));min-height:58px;background:#fff;border:0;padding:0 2px;z-index:30}
+.journal .topbar:before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:#fff;box-shadow:0 2px 6px rgba(40,70,110,.28);z-index:-1}
+.journal .topbar .icon-btn{color:#1c3c5e}.journal .topbar .icon-btn svg{width:25px;height:25px;stroke-width:1.9}
+.journal .topbar .group:first-child{align-items:center}.journal .topbar .j-bird{position:static;width:40px;height:54px;flex:none;margin-bottom:-12px}
+.journal .game-title{font-size:1.12rem;line-height:1.15;color:#1c3c5e}
+.journal .game{padding-top:4px}
+.journal :is(.panel,.grow,.ns-card,.st-row,.statgrid div,.modal){background:#fff;border:1px solid #b9bfc4;border-radius:3px;box-shadow:0 2px 6px rgba(50,70,100,.18)}
+.journal .grow{background:#fff} /* שורות ניחוש בלבן (סשן סמל הרשות) */
+.journal .modal{background:#f1f6fc;border-radius:8px}.journal .panel{padding:12px 14px}
+.journal .btn{border-radius:24px;border:1.5px solid #98a9bd;padding-inline:20px;font-weight:600}.journal .btn.primary{background:#23588f;border-color:#23588f}.journal .btn.primary:hover{background:#1c3c5e}
+.journal .search-input{border-radius:24px;border-color:#98a9bd;padding-inline:18px}.journal .badge{background:#23588f;color:#fff;padding:5px 14px}
+.journal .map-box{border:9px solid #fff;border-radius:3px;outline:1px solid #b9bfc4;box-shadow:0 3px 9px rgba(50,70,100,.28)}
+.journal .emblem-wrap{padding:6px 0 8px}.journal .emblem-board{border:0;border-radius:0;overflow:visible;outline:1px solid #9aa9b8;box-shadow:0 0 0 11px #fff,0 0 0 12px #b9bfc4,0 6px 14px 11px rgba(50,70,100,.2);width:min(100% - 44px,320px,46vh);transform:rotate(-1.3deg);margin:8px 0 10px}
+.journal .emblem-tiles .tile,.journal .emblem-board .namebar{background:#23588f}
+.journal .chips{gap:6px 20px}.journal .chip{position:relative;background:#fff;border:1.5px solid #34618a;padding:4px 13px}.journal .chip.start{background:#23588f}.journal .chip.goal{background:#e8823a;border-color:#e8823a}
+.journal .chip+.chip:before{content:"";position:absolute;left:calc(100% + 3px);top:50%;width:14px;border-top:2.5px dashed #34618a}
+.journal .ns-card{background:#fff}.journal .ns-card.ok{background:#e7f6ee;border-color:var(--ok)}.journal .ns-card.near{background:#fdf3e1;border-color:var(--mid)}.journal .ns-card.far{background:#fbe9e7;border-color:var(--bad)}.journal .grow.win{background:#edf8f2;border-color:var(--ok)}
+.journal .ns-card .arrows button{border-radius:50%;border-color:#98a9bd;color:#23588f}
+/* איפה אני */
+.journal .gg .gg-top,.journal .gg.gg-res .gg-top{position:relative;background:#fff;color:#1c3c5e;border:0;min-height:58px;height:calc(70*var(--u));padding:0 14px;box-shadow:0 2px 6px rgba(40,70,110,.28);z-index:9}
+.journal .gg .gg-top .icon-btn{color:#1c3c5e}.journal .gg-top b{font-size:1.12rem}
+.journal .gg-top:before{content:"";position:absolute;right:calc(var(--in) + 44px);top:calc(50% - 21px);width:40px;height:54px;background:url(../assets/journal/hoopoe-header.webp) 0 0/100% 100%}
+.journal .gg-angles button{background:rgba(255,255,255,.92);color:#1c3c5e;border:1.5px solid #98a9bd;border-radius:20px;font-weight:600}.journal .gg-angles button.on{background:#23588f;color:#fff;border-color:#23588f}
+.journal .gg-mini{border:7px solid #fff;border-radius:3px}.journal .gg-mini:not(.big){transform:rotate(-2.5deg)}
+.journal .gg-guess .btn{background:#e8823a;border-color:#e8823a}.journal .gg-guess .btn:disabled{background:#8796a5;border-color:#8796a5}
+.journal .gg-res .gg-result{padding-top:44px}
+/* פינה מקופלת */
+.fold{position:absolute;z-index:4;top:-1px;width:calc(46*var(--p));height:calc(46*var(--p));padding:0;border:0;cursor:pointer;transition:width .18s,height .18s;filter:drop-shadow(2px 3px 3px rgba(60,40,20,.4))}
+.fold:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#b79c6c 49%,#8d7145 50%,#fdf7e6 52%,#eadcb8 78%,#d8c597)}
+.fold:after{content:"‹";direction:ltr;unicode-bidi:bidi-override;position:absolute;right:21%;bottom:12%;font:700 calc(20*var(--p))/1 Arial,sans-serif;color:#7a4427}
+.fold.next{left:-1px;transform-origin:0 0}.fold.prev{right:-1px;transform:scaleX(-1);transform-origin:50% 0}
+.fold:hover{width:calc(58*var(--p));height:calc(58*var(--p))}.fold.next{animation:wink 5s 2s ease-in-out infinite}@keyframes wink{0%,86%,100%{transform:none}93%{transform:scale(1.16)}}
+.leaf p b{font-weight:700}
+.journal .gg-top .badge{color:#fff!important}
+.j-head{box-shadow:none}.j-head:before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:#fff;box-shadow:0 2px 6px rgba(40,70,110,.28);z-index:-1}
+.intro-trail{width:calc(200*var(--p))}
+.journal .gg-photo{background:#dce9f6}
+/* ==== שדה התשובה: בלי בלוק סביבו ==== */
+.journal .game>.panel:has(>.searchbox){background:none;border:0;box-shadow:none;padding:0}
+.journal .search-input{height:50px;background:#fff}.journal .search-input:focus{outline:0;border-color:#23588f;box-shadow:0 0 0 3px rgba(35,88,143,.16)}
+.journal .search-row .btn{min-height:50px}.journal .game{padding-top:12px}.journal .game .msg:empty{min-height:0}
+/* ==== כל הדרכים מובילות לירושלים ==== */
+/* 1 מפה פתוחה: המפה היא כל העמוד, והכול צף מעליה */
+[data-g=jerusalem] .game:not(:has(>.result:not([hidden]))){position:relative;display:flex;flex:1;min-height:0;padding:12px 0 6px}
+[data-g=jerusalem] .game:not(:has(>.result:not([hidden])))>*{z-index:1;margin-bottom:0}
+[data-g=jerusalem] .game:not(:has(>.result:not([hidden])))>.map-box{position:absolute;z-index:0;inset:0 calc(50% - 50vw) calc(-14px - env(safe-area-inset-bottom));min-height:0;border:0;outline:0;border-radius:0;box-shadow:none;background:#d3e6f6}
+[data-g=jerusalem] .game:not(:has(>.result:not([hidden])))>.chips{margin-top:auto}
+[data-g=jerusalem] :is(.search-input,.chip,.toolbar .btn,.map-ctrl button){box-shadow:0 2px 8px rgba(40,70,110,.25)}
+[data-g=jerusalem] .map-ctrl{top:62px;inset-inline-end:14px}[data-g=jerusalem] .game .msg:not(:empty){align-self:center;background:#fff;border-radius:18px;padding:5px 14px;box-shadow:0 2px 8px rgba(40,70,110,.25)}
+[data-g=jerusalem] .search-input{border-color:#fff}
+[data-g=jerusalem] .game:not(:has(>.result:not([hidden])))>.map-box .map-svg{inset:50px 0 128px;height:calc(100% - 178px);overflow:visible}
+/* ==== מצפון לדרום ==== */
+[data-g=northsouth] .game>.panel:first-child{background:none;border:0;box-shadow:none;padding:4px 2px 0;position:relative}
+/* 1 השביל */
+[data-g=northsouth] .game>.panel:first-child{padding-inline-start:46px}
+[data-g=northsouth] .ns-list:before{content:"";position:absolute;right:-29px;top:27px;height:300px;border-right:4px dashed #34618a}
+[data-g=northsouth] .ns-list:after{content:"";position:absolute;right:-38px;top:0;width:22px;height:360px;background:radial-gradient(circle,#e8823a 6.5px,#fff 7px 9.5px,#34618a 10px 10.6px,#0000 11px) 0 -3px/22px 60px}
+[data-g=northsouth] .journal .ns-card:not(.ok,.near,.far){background:#fff}[data-g=northsouth] .journal .ns-card{border-radius:27px;border-width:0;box-shadow:0 2px 9px rgba(50,80,120,.2);padding-inline:12px 14px}
+@media (min-width:900px){
+.journal .game>.map-box{min-height:clamp(260px,100vh - 290px,560px)}
+[data-g=jerusalem] .game:not(:has(>.result:not([hidden])))>:is(.chips,.panel:has(.searchbox)){width:560px;align-self:center}[data-g=jerusalem] .game:not(:has(>.result:not([hidden])))>.map-box{min-height:0}
+}
+.journal .gg-guess{bottom:36px}
+/* הבר של "איפה אני" יושב בדיוק על הקו של שאר המשחקים */
+.journal .gg .gg-top{--in:calc(max(0px,50vw - 280px) + 16px);padding-inline:var(--in)!important}.journal .gg-top b{position:absolute;inset-inline:calc(var(--in) + 84px);text-align:center;font-weight:700;line-height:1.15}.journal .gg-top .icon-btn svg{width:25px;height:25px;stroke-width:1.9}
+@media (min-width:900px){.journal .gg .gg-top{--in:calc(max(0px,50vw - 520px) + 16px)}}
+
+/* ==== מסך הבית במחשב: המשחקים בשורה, ולמטה רצף, התקדמות ואלבום (במה 1180x650) ==== */
+@media (min-width:900px){
+.journal{--v:min(100vw/1230,(var(--vh) - 70*var(--u) - 14px)/655,1.5px)}
+.journal .app:has(.scene){max-width:none}
+.journal .j-head{width:min(100% - 28px,1012px);max-width:none;margin-inline:auto;align-self:stretch}.journal .j-logo{right:calc(68*var(--u))}.journal .j-bird{left:auto;right:calc(2*var(--u))}.journal .topbar .j-bird{right:auto}.journal .j-ics{left:-4px}
+.journal .scene{flex:none;width:calc(1180*var(--v));height:calc(650*var(--v));margin:auto;--x:0px}.journal .scene>i.brush{position:fixed;left:max(14px,50vw - 506px);top:calc(66*var(--u));width:calc(130*var(--u));height:calc(60*var(--u))}
+.journal .j-tabs{--u:var(--v);left:calc(403*var(--v));top:calc(26*var(--v))}.journal .j-hint{--u:var(--v);top:calc(76*var(--v))}
+.journal .pc{--u:calc(1.12*var(--v))}.journal .pc-whereami{left:calc(894*var(--v));top:calc(136*var(--v))}.journal .pc-jerusalem{left:calc(629*var(--v));top:calc(184*var(--v))}.journal .pc-emblem{left:calc(364*var(--v));top:calc(136*var(--v))}.journal .pc-northsouth{left:calc(99*var(--v));top:calc(190*var(--v))}
+.journal .end{inset:0;height:auto}.journal .end>*{right:auto;bottom:auto}
+.journal .end .bk{--u:calc(1.18*var(--v));left:calc(112*var(--v));top:calc(494*var(--v));width:calc(166*var(--v));height:calc(112*var(--v))}
+.journal .end .today4{--u:calc(1.2*var(--v));left:calc(440*var(--v));top:calc(512*var(--v));width:calc(300*var(--v));flex-direction:column;gap:calc(12*var(--v))}.journal .end .stops{--u:calc(1.45*var(--v));width:calc(260*var(--v))}
+.journal .end .note{--u:calc(1.2*var(--v));left:calc(880*var(--v));top:calc(512*var(--v));width:calc(220*var(--v))}
+}
+@media (min-width:900px) and (max-width:1130px){[data-g=northsouth] .game>.panel:first-child{padding-inline-start:46px}[data-g=northsouth] .game{padding-inline-start:6px}}
+
+@media (min-width:900px) and (max-height:780px){[data-g=northsouth] .result .bars{height:34px}[data-g=northsouth] .journal .result .stamp-row{margin:8px auto 0;padding-block:4px}[data-g=northsouth] .result .stamp-row .stamp{width:30px}[data-g=northsouth] .result>p{margin:8px 0}}
+/* פונט הכותרות: Suez One (משקל אחד בלבד). שאר הטקסט: Assistant */
+.journal :is(.j-logo,.game-title,.gg-top b,.pc b,.bk-cover b,.j-col h2,.al-top h2,.modal h2,.modal h3,.result h3,.result .big,.gg-result h3,.gg-result .big){font-family:"Suez One","Assistant",Arial,sans-serif;font-weight:400}

@@ -42,6 +42,7 @@ export async function mount(root, ctx) {
   const map = createMap(mapBox, { onTransform: updateLabels, water: '#8ED6EE' });
   const zoomCtl = h('div', { class: 'map-ctrl' }, h('button', { 'aria-label': 'הגדל', onclick: map.zoomIn }, '+'), h('button', { 'aria-label': 'הקטן', onclick: map.zoomOut }, '−'));
   mapBox.append(zoomCtl);
+  new ResizeObserver(() => { if (!resultBox.hidden && mapBox.isConnected) draw(); }).observe(mapBox);   // בסיום המפה משנה גודל: ממקמים מחדש את המסלול
 
   function updateLabels(T) {
     const px = Math.max(9, Math.min(22, 8 + T.k * 0.9));

@@ -14,6 +14,7 @@ const slot = (game, mode, date = israelDate()) => ((data.days[date] ??= {})[mode
 export const getGame = (game, mode) => slot(game, mode);
 export function saveGame(game, mode, patch) { Object.assign(slot(game, mode), patch); save(); }
 
+export const allDays = () => data.days;   // לאלבום הבולים
 export function dayProgress(mode, date = israelDate()) {
   const d = data.days[date]?.[mode] || {};
   return { done: Object.values(d).filter(g => g.done).length, games: d };
