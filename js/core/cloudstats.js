@@ -37,7 +37,7 @@ export function buildCard({ hist, real, mine, mode }) {
     h('div', { class: `bar${i === mine ? ' me' : ''}${est && i !== mine ? ' est' : ''}`,
       style: `height:${Math.max(4, Math.round(100 * c / max))}%${i === mine ? `;background:${successColor((i + 0.5) / BUCKETS)}` : ''}` })));
   return h('div', { class: 'panel cloud-card' },
-    h('b', { class: 'pct' }, `${est ? 'בערך ' : ''}הצלחתם יותר מ-${pct}% מהשחקנים${pct >= 50 ? ' 🎉' : ''}`),
+    h('b', { class: 'pct' }, `${est ? 'בערך ' : ''}הצלחתם יותר מ-${pct}% מהשחקנים`),
     h('div', { class: 'bars', role: 'img', 'aria-label': 'התפלגות הציונים של השחקנים' }, bars),
     h('div', { class: 'bar-axis' }, h('span', {}, '0%'), h('span', {}, '100%')),
     est ? h('p', { class: 'hint' }, 'הערכה ראשונית') : null);
