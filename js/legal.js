@@ -1,13 +1,16 @@
-// דף "מידע ופרטיות": מדיניות פרטיות, עוגיות ואחסון מקומי, הצהרת נגישות וקרדיטים. נתיב: #/info/<privacy|cookies|accessibility|credits>
-import { h, toast } from './core/ui.js';
-import { openFeedback, feedbackLink } from './feedback.js';
+// חלון "הגדרות ומידע" (לשוניות): מדיניות פרטיות, עוגיות ואחסון מקומי, הצהרת נגישות וקרדיטים. נפתח מכפתור ההגדרות ומקישורי התחתית; הכתובת #/info/<לשונית> פותחת אותו מעל מסך הבית/<privacy|cookies|accessibility|credits>
+import { h, toast, modal } from './core/ui.js';
+import * as store from './core/storage.js';
+import { feedbackPanel } from './feedback.js';
 
 const UPDATED = '29 בדצמבר 2026';
-export const SECTIONS = [['privacy', 'פרטיות'], ['cookies', 'עוגיות ואחסון'], ['accessibility', 'הנגשה'], ['credits', 'קרדיטים']];
+export const SECTIONS = [['settings', 'הגדרות'], ['privacy', 'פרטיות'], ['cookies', 'עוגיות'], ['accessibility', 'הנגשה'], ['credits', 'קרדיטים'], ['feedback', 'פנייה']];
+let go = () => {};   // מעבר ללשונית אחרת בחלון הפתוח
+const tabLink = (k, text) => h('button', { type: 'button', class: 'linkbtn', onclick: () => go(k) }, text);
 
 const ext = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
 const ul = items => h('ul', {}, items.map(i => h('li', {}, i)));
-const contact = () => h('p', {}, 'שאלות, בקשות או הערות: ', feedbackLink('שליחת פנייה באתר'), '. אין צורך להזדהות או לכתוב פרטים אישיים.');
+const contact = () => h('p', {}, 'שאלות, בקשות או הערות: ', tabLink('feedback', 'שליחת פנייה באתר'), '. אין צורך להזדהות או לכתוב פרטים אישיים.');
 
 // מוחק את כל מה שהאתר שמר במכשיר הזה: נתוני המשחק, העדפות, ומזהה ההתחברות האנונימית של Firebase
 async function wipeDevice() {
@@ -17,12 +20,26 @@ async function wipeDevice() {
 }
 
 const PAGES = {
+  settings: () => [
+    h('h2', {}, 'הגדרות'),
+    h('p', {}, 'ההתקדמות, הסטטיסטיקות, הרצף והבולים נשמרים בדפדפן שלכם בלבד. פרטים נוספים בלשונית ', tabLink('cookies', 'עוגיות'), '.'),
+    h('p', {}, 'איפוס מוחק את כל ההתקדמות, הסטטיסטיקות, הרצף והבולים מהמכשיר הזה.'),
+    h('div', { class: 'info-act' }, h('button', { type: 'button', class: 'btn', onclick: () => {
+      if (confirm('למחוק את כל ההתקדמות, הסטטיסטיקות והרצף?')) { store.resetAll(); toast('הנתונים נמחקו'); location.hash = '#/'; location.reload(); }
+    } }, 'איפוס כל הנתונים')),
+    h('p', { class: 'hint' }, 'בלשוניות שלמעלה: מדיניות פרטיות, עוגיות, הנגשה, קרדיטים ושליחת פנייה.'),
+  ],
+  feedback: () => [
+    h('h2', {}, 'שליחת פנייה'),
+    h('p', {}, 'נתקלתם בתקלה, מצאתם יישוב או מידע שחסרים, או יש לכם רעיון? כתבו לנו.'),
+    feedbackPanel({ onDone: () => closeInfo() }),
+  ],
   privacy: () => [
-    h('h1', {}, 'מדיניות פרטיות'),
+    h('h2', {}, 'מדיניות פרטיות'),
     h('p', { class: 'upd' }, `עודכן לאחרונה: ${UPDATED}`),
     h('p', {}, '"ישראלי" הוא אתר משחקי גיאוגרפיה יומיים, ללא פרסומות וללא הרשמה. אין צורך ליצור משתמש, ואנחנו לא מבקשים שם, כתובת דוא"ל, טלפון, מיקום או כל פרט מזהה אחר (למעט פרטי קשר שתבחרו לכתוב בפנייה).'),
     h('h3', {}, 'איזה מידע נשמר במכשיר שלכם'),
-    h('p', {}, 'ההתקדמות במשחקים, הסטטיסטיקות, הרצף, אלבום הבולים והעדפות (מצב משחק, בחירת עיצוב) נשמרים בדפדפן שלכם בלבד. הם לא נשלחים אלינו, ואם תנקו את נתוני הדפדפן או תלחצו על "מחיקת הנתונים מהמכשיר" למטה, הם יימחקו. פרטים בדף "עוגיות ואחסון".'),
+    h('p', {}, 'ההתקדמות במשחקים, הסטטיסטיקות, הרצף, אלבום הבולים והעדפות (מצב משחק, בחירת עיצוב) נשמרים בדפדפן שלכם בלבד. הם לא נשלחים אלינו, ואם תנקו את נתוני הדפדפן או תלחצו על "מחיקת הנתונים מהמכשיר" למטה, הם יימחקו. פרטים בלשונית "עוגיות".'),
     h('h3', {}, 'איזה מידע נשלח לשרת'),
     h('p', {}, 'בסיום משחק יומי (לא באימון) נשלחת תוצאה אנונימית, כדי להראות לכם איך הצלחתם ביחס לשחקנים אחרים. נשלחים רק:'),
     ul(['התאריך, שם המשחק ומצב המשחק (ערים / ערים + מועצות / הכל).', 'הציון, ועשירון הציון (מספר בין 0 ל-9).', 'מזהה אנונימי אקראי של הדפדפן, שנוצר אוטומטית ואינו מכיל שם או פרט מזהה. המזהה נחוץ כדי שלא תיספר אותה תוצאה פעמיים.']),
@@ -55,7 +72,7 @@ const PAGES = {
   ],
 
   cookies: () => [
-    h('h1', {}, 'מדיניות עוגיות ואחסון מקומי'),
+    h('h2', {}, 'מדיניות עוגיות ואחסון מקומי'),
     h('p', { class: 'upd' }, `עודכן לאחרונה: ${UPDATED}`),
     h('p', {}, h('b', {}, 'האתר עצמו אינו יוצר קובצי עוגיות (cookies).'), ' הוא משתמש באחסון מקומי של הדפדפן, שנחוץ לפעולת המשחקים. לכן אין באתר חלון אישור עוגיות: אין עוגיות פרסום, מעקב או ניתוח שימוש.'),
     h('h3', {}, 'מה נשמר במכשיר ולמה'),
@@ -75,11 +92,11 @@ const PAGES = {
       if (!confirm('למחוק את כל הנתונים שהאתר שמר במכשיר הזה?')) return;
       await wipeDevice(); toast('הנתונים נמחקו מהמכשיר'); setTimeout(() => { location.hash = '#/'; location.reload(); }, 700);
     } }, 'מחיקת הנתונים מהמכשיר')),
-    h('p', {}, 'פרטים נוספים על המידע שנשלח לשרת: ', h('a', { href: '#/info/privacy' }, 'מדיניות הפרטיות'), '.'),
+    h('p', {}, 'פרטים נוספים על המידע שנשלח לשרת: ', tabLink('privacy', 'מדיניות הפרטיות'), '.'),
   ],
 
   accessibility: () => [
-    h('h1', {}, 'הצהרת נגישות'),
+    h('h2', {}, 'הצהרת נגישות'),
     h('p', { class: 'upd' }, `עודכן לאחרונה: ${UPDATED}`),
     h('p', {}, 'אנחנו רוצים שכמה שיותר אנשים יוכלו לשחק ב"ישראלי", ופועלים להנגיש את האתר לפי הנחיות WCAG 2.1 ברמה AA ותקן ישראלי ת"י 5568. האתר טרם עבר בדיקה מקצועית חיצונית, ולכן ייתכנו עדיין חלקים שאינם נגישים במלואם.'),
     h('h3', {}, 'מה כבר קיים'),
@@ -93,7 +110,7 @@ const PAGES = {
   ],
 
   credits: () => [
-    h('h1', {}, 'קרדיטים ורישיונות'),
+    h('h2', {}, 'קרדיטים ורישיונות'),
     h('p', { class: 'upd' }, `עודכן לאחרונה: ${UPDATED}`),
     h('p', {}, 'האתר נבנה בעזרת תוכן חופשי של אנשים רבים. תודה לכולם.'),
     h('h3', {}, 'מפות ומידע גיאוגרפי'),
@@ -118,18 +135,43 @@ const PAGES = {
   ],
 };
 
-export function mountInfo(root, header, section) {
-  const id = Object.hasOwn(PAGES, section) ? section : 'privacy';
-  const tabs = h('nav', { class: 'info-tabs', 'aria-label': 'מידע משפטי' }, SECTIONS.map(([k, t]) =>
-    h('a', { href: `#/info/${k}`, 'aria-current': k === id ? 'page' : null }, t)));
-  root.replaceChildren(header, h('main', { class: 'info' }, tabs, h('article', { class: 'info-body panel' }, PAGES[id]())));
-  document.title = `${SECTIONS.find(s => s[0] === id)[1]} – ישראלי`;
-  window.scrollTo(0, 0);
-  return () => { document.title = 'ישראלי – משחקי ידיעות הארץ יומיים'; };
+let sheet = null;
+export function closeInfo() { sheet?.close(); }
+
+export function openInfo(tab = 'settings') {
+  closeInfo();
+  const panel = h('section', { class: 'info-body', role: 'tabpanel', tabindex: '-1' });
+  const tabs = h('div', { class: 'info-tabs', role: 'tablist', 'aria-label': 'הגדרות ומידע' }, SECTIONS.map(([k, t]) =>
+    h('button', { type: 'button', role: 'tab', 'data-k': k, onclick: () => show(k) }, t)));
+  function show(k) {
+    if (!Object.hasOwn(PAGES, k)) k = 'settings';
+    tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.k === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on) b.scrollIntoView({ inline: 'center', block: 'nearest' }); });
+    panel.replaceChildren(...PAGES[k]());
+    panel.closest('.modal-body')?.scrollTo(0, 0);
+  }
+  const m = modal('הגדרות ומידע', h('div', {}, tabs, panel));
+  const back = m.body.closest('.modal-back'), dlg = m.body.closest('.modal');
+  back.classList.add('sheet');
+  go = show; sheet = { close: () => { m.close(); go = () => {}; sheet = null; } };
+  show(tab);
+  // ידית גרירה (בטלפון): גוררים את החלון למטה כדי לסגור אותו
+  const grip = h('div', { class: 'sheet-grip', 'aria-hidden': 'true' }, h('i', {}));
+  dlg.prepend(grip);
+  let y0 = null;
+  const head = dlg.querySelector('.modal-head');
+  for (const el of [grip, head]) {
+    el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; el.setPointerCapture(e.pointerId); dlg.style.transition = 'none'; });
+    el.addEventListener('pointermove', e => { if (y0 == null) return; dlg.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
+    const end = e => {
+      if (y0 == null) return; const dy = e.clientY - y0; y0 = null; dlg.style.transition = '';
+      if (dy > 90) sheet?.close(); else dlg.style.transform = '';
+    };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  }
+  tabs.querySelector('[aria-selected=true]')?.focus({ preventScroll: true });
 }
 
-// שורת קישורים קטנה: בתחתית דף הבית ובחלון ההגדרות
+// שורת קישורים קטנה: בתחתית דף הבית. כל קישור פותח את החלון בלשונית המתאימה
 export const infoLinks = (cls = 'info-links') => h('nav', { class: cls, 'aria-label': 'מידע משפטי' },
-  [...SECTIONS.map(([k, t]) => h('a', { href: `#/info/${k}`, onclick: () => document.querySelector('.modal-back')?.remove() }, t)),
-    h('button', { type: 'button', class: 'linkbtn', onclick: () => { document.querySelector('.modal-back')?.remove(); openFeedback(); } }, 'שליחת פנייה')]
-    .flatMap((el, i) => [i ? h('span', { 'aria-hidden': 'true' }, ' · ') : null, el]));
+  SECTIONS.filter(([k]) => k !== 'settings').flatMap(([k, t], i) => [i ? h('span', { 'aria-hidden': 'true' }, ' · ') : null,
+    h('a', { href: `#/info/${k}`, onclick: e => { e.preventDefault(); openInfo(k); } }, t)]));

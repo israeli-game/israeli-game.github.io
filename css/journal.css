@@ -8,14 +8,14 @@ html.no-scroll{overflow:hidden}
 /* כותרת */
 .j-head{position:relative;z-index:5;height:calc(70*var(--u));flex:none;background:#fff;box-shadow:0 2px 6px rgba(40,70,110,.28)}
 .j-logo{position:absolute;right:calc(81*var(--u));top:calc(17*var(--u));font-size:calc(37*var(--u));line-height:calc(50*var(--u));font-weight:700;color:#1c3c5e;text-decoration:none}
-.j-bird{position:absolute;left:calc(346*var(--u));top:calc(9*var(--u));width:calc(62*var(--u));height:calc(84*var(--u));background:url(../assets/journal/hoopoe-header.webp) 0 0/100% 100%;pointer-events:none;transform-origin:45% 74%;animation:look 7s ease-in-out infinite}
+.j-bird{position:absolute;left:calc(346*var(--u));top:calc(9*var(--u));width:calc(62*var(--u));height:calc(84*var(--u));background:url(../assets/journal/hoopoe-header.webp?v=2) 0 0/100% 100%;pointer-events:none;transform-origin:45% 74%;animation:look 7s ease-in-out infinite}
 .j-ics{position:absolute;left:calc(15*var(--u));top:calc(17*var(--u));display:flex;direction:ltr}
 .j-ic{width:calc(46*var(--u));height:calc(46*var(--u));padding:calc(8*var(--u));border:0;background:none}
 .j-ic svg{display:block;width:100%;height:100%;fill:none;stroke:#1c3c5e;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .journal :is(.j-ic,.j-btn,.j-link,.pc,.bk,.slot,.fold,.stamp-row,.j-tabs button):focus-visible{outline:2px solid #23588f;outline-offset:2px}
 /* בית */
 .scene{position:relative;flex:1 0 calc(680*var(--u));--x:max(0px,calc(var(--vh) - 752*var(--u)))}
-.scene>i.brush{position:absolute;left:calc(16*var(--u));top:calc(-4*var(--u));width:calc(100*var(--u));height:calc(46*var(--u));background:url(../assets/journal/brush.webp) 0 0/100% 100%}
+.journal .app:has(.scene){position:relative}.app>i.brush{position:absolute;left:calc(16*var(--u));top:calc(66*var(--u));width:calc(100*var(--u));height:calc(46*var(--u));background:url(../assets/journal/brush.webp?v=4) 0 0/100% 100%}
 .j-tabs{position:absolute;left:calc(25*var(--u));top:calc(40*var(--u) + var(--x)*.05);width:calc(374*var(--u));height:calc(44*var(--u));border:1.5px solid #98a9bd;border-radius:calc(23*var(--u));display:flex;align-items:center;padding:0 calc(5*var(--u))}
 .j-tabs button{border:0;background:none;padding:0;height:calc(35*var(--u));border-radius:calc(18*var(--u));font-size:calc(16.5*var(--u));color:#1c3c5e;white-space:nowrap;flex:1}
 .j-tabs button:nth-child(2){flex:1.15}
@@ -89,9 +89,9 @@ body.journal{overflow-x:clip}
 /* ---- מעבר בין עמודים ---- */
 .flyer{position:fixed;left:0;top:0;z-index:300;width:100px;height:56px;pointer-events:none;transform:translate3d(-300px,0,0);transform-origin:50% 60%;will-change:transform,opacity}
 .flyer .bob{position:absolute;inset:0;will-change:transform}.flyer i{position:absolute;display:block;background:0 0/100% 100% no-repeat;will-change:transform}
-.flyer .body{inset:0;background-image:url(../assets/journal/hoopoe-body.webp)}
+.flyer .body{inset:0;background-image:url(../assets/journal/hoopoe-body.webp?v=2)}
 .flyer .near,.flyer .far{width:55px;height:67.2px;transform-origin:2.6px 58.5px;transform:scaleY(.94)}
-.flyer .near{left:39.1px;top:-18.8px;background-image:url(../assets/journal/hoopoe-wing-near.webp)}.flyer .far{left:29.5px;top:-24px;background-image:url(../assets/journal/hoopoe-wing-far.webp)}
+.flyer .near{left:39.1px;top:-18.8px;background-image:url(../assets/journal/hoopoe-wing-near.webp?v=2)}.flyer .far{left:29.5px;top:-24px;background-image:url(../assets/journal/hoopoe-wing-far.webp?v=2)}
 .flying .flyer .near{animation:beat .21s ease-in-out infinite alternate}.flying .flyer .far{animation:beat .21s -.025s ease-in-out infinite alternate}.flying .flyer .bob{animation:bob .21s ease-in-out infinite alternate}
 @keyframes beat{from{transform:rotate(-4deg) scaleY(.94)}to{transform:rotate(6deg) scaleY(-.62)}}@keyframes bob{from{transform:translateY(2.5px)}to{transform:translateY(-3px)}}
 .flying .j-bird,.flying .gg-top:before{visibility:hidden}
@@ -127,7 +127,7 @@ body.journal{overflow-x:clip}
 /* איפה אני */
 .journal .gg .gg-top,.journal .gg.gg-res .gg-top{position:relative;background:#fff;color:#1c3c5e;border:0;min-height:58px;height:calc(70*var(--u));padding:0 14px;box-shadow:0 2px 6px rgba(40,70,110,.28);z-index:9}
 .journal .gg .gg-top .icon-btn{color:#1c3c5e}.journal .gg-top b{font-size:1.12rem}
-.journal .gg-top:before{content:"";position:absolute;right:calc(var(--in) + 44px);top:calc(50% - 21px);width:40px;height:54px;background:url(../assets/journal/hoopoe-header.webp) 0 0/100% 100%}
+.journal .gg-top:before{content:"";position:absolute;right:calc(var(--in) + 44px);top:calc(50% - 21px);width:40px;height:54px;background:url(../assets/journal/hoopoe-header.webp?v=2) 0 0/100% 100%}
 .journal .gg-angles button{background:rgba(255,255,255,.92);color:#1c3c5e;border:1.5px solid #98a9bd;border-radius:20px;font-weight:600}.journal .gg-angles button.on{background:#23588f;color:#fff;border-color:#23588f}
 .journal .gg-mini{border:7px solid #fff;border-radius:3px}.journal .gg-mini:not(.big){transform:rotate(-2.5deg)}
 .journal .gg-guess .btn{background:#e8823a;border-color:#e8823a}.journal .gg-guess .btn:disabled{background:#8796a5;border-color:#8796a5}
@@ -178,7 +178,7 @@ body.journal{overflow-x:clip}
 .journal{--v:min(100vw/1230,(var(--vh) - 70*var(--u) - 14px)/655,1.5px)}
 .journal .app:has(.scene){max-width:none}
 .journal .j-head{width:min(100% - 28px,1012px);max-width:none;margin-inline:auto;align-self:stretch}.journal .j-logo{right:calc(68*var(--u))}.journal .j-bird{left:auto;right:calc(2*var(--u))}.journal .topbar .j-bird{right:auto}.journal .j-ics{left:-4px}
-.journal .scene{flex:none;width:calc(1180*var(--v));height:calc(650*var(--v));margin:auto;--x:0px}.journal .scene>i.brush{position:fixed;left:max(14px,50vw - 506px);top:calc(66*var(--u));width:calc(130*var(--u));height:calc(60*var(--u))}
+.journal .scene{flex:none;width:calc(1180*var(--v));height:calc(650*var(--v));margin:auto;--x:0px}.journal .app>i.brush{left:max(14px,50% - 506px);width:calc(130*var(--u));height:calc(60*var(--u))}
 .journal .j-tabs{--u:var(--v);left:calc(403*var(--v));top:calc(26*var(--v))}.journal .j-hint{--u:var(--v);top:calc(76*var(--v))}
 .journal .pc{--u:calc(1.12*var(--v))}.journal .pc-whereami{left:calc(894*var(--v));top:calc(136*var(--v))}.journal .pc-jerusalem{left:calc(629*var(--v));top:calc(184*var(--v))}.journal .pc-emblem{left:calc(364*var(--v));top:calc(136*var(--v))}.journal .pc-northsouth{left:calc(99*var(--v));top:calc(190*var(--v))}
 .journal .end{inset:0;height:auto}.journal .end>*{right:auto;bottom:auto}
@@ -191,3 +191,5 @@ body.journal{overflow-x:clip}
 @media (min-width:900px) and (max-height:780px){[data-g=northsouth] .result .bars{height:34px}[data-g=northsouth] .journal .result .stamp-row{margin:8px auto 0;padding-block:4px}[data-g=northsouth] .result .stamp-row .stamp{width:30px}[data-g=northsouth] .result>p{margin:8px 0}}
 /* פונט הכותרות: Suez One (משקל אחד בלבד). שאר הטקסט: Assistant */
 .journal :is(.j-logo,.game-title,.gg-top b,.pc b,.bk-cover b,.j-col h2,.al-top h2,.modal h2,.modal h3,.result h3,.result .big,.gg-result h3,.gg-result .big){font-family:"Suez One","Assistant",Arial,sans-serif;font-weight:400}
+
+.journal .sheet .info-tabs button{border:1.5px solid #98a9bd;color:#23588f}.journal .sheet .info-tabs button[aria-selected=true]{background:#23588f;border-color:#23588f;color:#fff}
