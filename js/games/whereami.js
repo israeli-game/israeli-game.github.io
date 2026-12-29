@@ -56,7 +56,7 @@ function topoMap(L, el, cities, opts = {}) {
 const dot = (L, lat, lng, color, r = 9) => L.circleMarker(toLL(lat, lng), { radius: r, color: '#fff', weight: 3, fillColor: color, fillOpacity: 1 });
 
 async function loadSpots() {
-  try { return await (await fetch('data/photos.json')).json(); } catch { return []; }
+  try { return await (await fetch('data/photos.json', { cache: 'no-cache' })).json(); } catch { return []; }
 }
 
 function pickSpots(all, mode, rng) {
@@ -79,6 +79,14 @@ export async function mount(root, ctx) {
     if (spots.length < ROUNDS) { root.append(h('div', { class: 'panel msg err' }, 'אין מספיק צילומים במאגר. הריצו: python3 tools/fetch_photos.py')); return () => {}; }
     Object.assign(st, { spots, guesses: [], done: false });
     ctx.save({ spots, guesses: [], done: false });
+  } else if (!st.done && all.length) {
+    // משחק שמור שכולל צילומים שכבר הוסרו מהמאגר (אחרי ניקוי): מחליפים את הסבבים שעוד לא שוחקו
+    const ok = new Set(all.flatMap(s => s.photos.map(p => p.title)));
+    if (st.spots.some((s, i) => i >= st.guesses.length && s.photos.some(p => !ok.has(p.title)))) {
+      const fresh = pickSpots(all, mode, rng).filter(f => !st.spots.slice(0, st.guesses.length).some(c => c.seed === f.seed));
+      st.spots = st.spots.map((s, i) => i < st.guesses.length ? s : (s.photos.every(p => ok.has(p.title)) ? s : fresh.shift() || s));
+      ctx.save({ spots: st.spots });
+    }
   }
   const gg = h('div', { class: 'gg' });
   document.body.append(gg);
